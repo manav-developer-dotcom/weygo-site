@@ -79,3 +79,24 @@
     transform: none;
   }
 }
+
+@keyframes weygoPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.weygo-page-enter {
+  animation: weygoPageEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weygo-page-enter {
+    animation: none;
+  }
+}

@@ -126,6 +126,7 @@ function WeygoLogo({ size = "sm" }: { size?: "sm" | "md" }) {
 }
 
 export default function App() {
+  const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
   const heroRef = useRef<HTMLDivElement | null>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, tx: 0, ty: 0 });
   const [engine, setEngine] = useState<SearchEngine>("Google");
@@ -243,6 +244,26 @@ export default function App() {
             </div>
           </nav>
         </header>
+      {mobileNavOpen && (
+        <div className="fixed inset-x-0 top-[76px] z-50 px-4 xl:hidden">
+          <div className="mx-auto max-w-[1160px] rounded-3xl border border-white/15 bg-[#0b0c0e] p-4 shadow-[0_20px_60px_rgba(0,0,0,0.85)]">
+            <div className="flex flex-col gap-1">
+              <a href="/" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">Search</a>
+              <a href="/split-ride" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">Split Ride</a>
+              <a href="/offer-seat" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">Offer Seat</a>
+              <a href="/how-it-works" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">How it works</a>
+              <a href="/earn-fuel" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">Earn Fuel</a>
+              <a href="/safety" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">Safety</a>
+              <a href="/faq" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">FAQ</a>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2 border-t border-white/10 pt-3">
+              <a href="https://weygo-pu.netlify.app" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-white">Android APK</a>
+              <a href="https://weygo-pu.netlify.app" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-white">Log in</a>
+              <a href="https://weygo-pu.netlify.app" target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#D8FF2A] px-4 py-2 text-xs font-bold text-black">Sign up</a>
+            </div>
+          </div>
+        </div>
+      )}
         <FaqPage />
       </div>
     );
@@ -253,12 +274,12 @@ export default function App() {
       {/* Floating Pill Navbar */}
       <header className="sticky top-4 z-50 mx-auto max-w-[1160px] px-4">
         <nav className="flex items-center justify-between rounded-full border border-white/20 bg-white/[0.04] px-5 py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-[6px]">
-          <a href="#top" className="shrink-0">
+          <a href="/" className="shrink-0">
             <WeygoLogo size="sm" />
           </a>
 
           <div className="hidden items-center gap-6 text-[13px] font-medium text-white/80 lg:flex">
-            <a href="#top" className="transition hover:text-[#D8FF2A]">
+            <a href="/" className="transition hover:text-[#D8FF2A]">
               Search
             </a>
             <a href="https://weygo-pu.netlify.app" className="transition hover:text-[#D8FF2A]">
@@ -267,13 +288,13 @@ export default function App() {
             <a href="#offer-seat" className="transition hover:text-[#D8FF2A]">
               Offer Seat
             </a>
-            <a href="#how-it-works" className="transition hover:text-[#D8FF2A]">
+            <a href="/how-it-works" className="transition hover:text-[#D8FF2A]">
               How it works
             </a>
             <a href="#offer-seat" className="transition hover:text-[#D8FF2A]">
               Earn Fuel
             </a>
-            <a href="#safety" className="transition hover:text-[#D8FF2A]">
+            <a href="/safety" className="transition hover:text-[#D8FF2A]">
               Safety
             </a>
             <a href="/faq" onClick={(e) => { e.preventDefault(); window.history.pushState({}, "", "/faq"); setRoutePath("/faq"); window.scrollTo(0, 0); }} className="transition hover:text-[#D8FF2A]">
@@ -304,7 +325,7 @@ export default function App() {
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/90 transition hover:border-[#D8FF2A]/60 hover:text-[#D8FF2A] md:hidden"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/90 transition hover:border-[#D8FF2A]/60 hover:text-[#D8FF2A] xl:hidden"
             >
               {mobileMenuOpen ? (
                 <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
@@ -321,15 +342,15 @@ export default function App() {
 
         {/* Mobile Glassy Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="mt-2.5 overflow-hidden rounded-3xl border border-white/15 bg-[#0E0E0E]/95 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.85)] backdrop-blur-xl md:hidden">
+          <div className="mt-2.5 overflow-hidden rounded-3xl border border-white/15 bg-[#0E0E0E]/95 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.85)] backdrop-blur-xl xl:hidden">
             <div className="flex flex-col gap-1">
               {[
                 { label: "Search", href: "#search" },
                 { label: "Split Ride", href: "#split-ride" },
                 { label: "Offer Seat", href: "#offer-seat" },
-                { label: "How it works", href: "#how-it-works" },
-                { label: "Earn Fuel", href: "#earn-fuel" },
-                { label: "Safety", href: "#safety" },
+                { label: "How it works", href: "/how-it-works" },
+                { label: "Earn Fuel", href: "/earn-fuel" },
+                { label: "Safety", href: "/safety" },
                 { label: "FAQ", href: "/faq" },
               ].map((item) => (
                 <a
@@ -357,9 +378,24 @@ export default function App() {
       <section
         id="top"
         ref={heroRef}
-        className="mx-auto flex max-w-[1160px] flex-col items-center justify-center px-6 pt-14 pb-24 text-center"
+        className="relative isolate overflow-hidden mx-auto flex max-w-[1160px] flex-col items-center justify-center px-6 pt-14 pb-24 text-center"
         style={{ perspective: "1100px" }}
       >
+        {/* Scoped hero-only background video (all viewports: mobile, tablet, desktop, TV) */}
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            poster="/images/phone-navigation.jpg"
+            className="h-full w-full object-cover object-center opacity-45 motion-reduce:hidden"
+          >
+            <source src="/hero-bg.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/45 via-[#050505]/25 to-[#050505]" />
+        </div>
         <div
           className="transition-transform duration-150 ease-out will-change-transform"
           style={{

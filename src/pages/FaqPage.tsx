@@ -1,140 +1,139 @@
-﻿import { useState } from "react";
+import SubpageHeader from "../components/SubpageHeader";
+import { useState } from "react";
 
-interface FaqItem {
-  q: string;
-  a: string;
-  tag: string;
-}
+const PWA_URL = "https://weygo-pu.netlify.app";
 
-const FAQ_ITEMS: FaqItem[] = [
+
+const FAQS = [
   {
-    tag: "Fuel & Pricing",
+    category: "Fuel & Pricing",
     q: "How is the fuel split calculated?",
-    a: "Splits are calculated from road distance, Bengaluru crawl time, and current petrol pricing (₹110.90/L), capped strictly at 1.30× base fuel recovery so nobody profits off a ride.",
+    a: "Splits are calculated from road distance, Bengaluru crawl time, and current petrol pricing (₹110.90/L), capped strictly at 1.30x base fuel recovery so nobody profits off a ride.",
   },
   {
-    tag: "Eligibility",
-    q: "Is weygo only for Presidency University students?",
-    a: "No. While Presidency University corridors (like Yelahanka New Town and Rajan Kunte) are core launch routes, weygo is open to verified 18+ campus students and daily city commuters.",
+    category: "Campus & Routes",
+    q: "Which areas and campuses does weygo cover right now?",
+    a: "Routes focus on Presidency University, Rajan Kunte, Yelahanka New Town, Hebbal Flyover, and Jakkur — matching daily morning arrivals and evening return timings.",
   },
   {
-    tag: "Commission",
-    q: "Do you take a commission on rides?",
-    a: "No. 0% platform commission—riders and seat-sharers settle the capped fuel split directly via UPI or cash.",
+    category: "Fuel & Pricing",
+    q: "Is there surge pricing during rain or exam week?",
+    a: "No. Weygo is strictly peer-to-peer fuel sharing with a hard 1.30x cost-recovery cap, so prices stay predictable even during traffic or bad weather.",
   },
   {
-    tag: "Scheduling",
-    q: "Can I sync my daily timetable or schedule ahead?",
-    a: "Yes. Use Schedule Ahead or timetable sync to lock recurring morning and evening commutes along your exact route.",
+    category: "Safety",
+    q: "How are riders and passengers verified?",
+    a: "Both sides review campus profile details and manually approve every match before pickup. For two-wheeler rides, BIS-certified helmets are strongly encouraged for both rider and pillion.",
   },
   {
-    tag: "Safety",
-    q: "How are riders and pillion partners verified?",
-    a: "Every commuter goes through ID and driving-licence checks where applicable, BIS helmet standards on two-wheelers, landmark pickups, and masked contact details until match.",
+    category: "Payments",
+    q: "How do I settle my split share?",
+    a: "You see the exact capped contribution before confirming. Meet at the agreed public landmark, ride together, and settle directly via UPI or cash.",
+  },
+  {
+    category: "App & Access",
+    q: "Do I need to install an app from the Play Store?",
+    a: "No. Open the Weygo web app PWA directly at weygo-pu.netlify.app on Android or iOS — you can also add it to your home screen for one-tap access.",
   },
 ];
 
 export default function FaqPage() {
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
   const [query, setQuery] = useState("");
+  const [openIdx, setOpenIdx] = useState<number | null>(0);
 
-  const filtered = FAQ_ITEMS.filter(
+  const filtered = FAQS.filter(
     (item) =>
       item.q.toLowerCase().includes(query.toLowerCase()) ||
       item.a.toLowerCase().includes(query.toLowerCase()) ||
-      item.tag.toLowerCase().includes(query.toLowerCase())
+      item.category.toLowerCase().includes(query.toLowerCase())
   );
 
-  const navigateHome = (hash = "") => {
-    window.history.pushState({}, "", `/${hash}`);
-    window.dispatchEvent(new PopStateEvent("popstate"));
-  };
-
   return (
-    <main className="min-h-screen bg-[#0A0A0A] text-white">
-      <div className="mx-auto max-w-[920px] px-6 pt-28 pb-24">
-        <button
-          type="button"
-          onClick={() => navigateHome()}
-          className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-xs font-semibold text-white/80 transition hover:border-[#D8FF2A]/60 hover:text-[#D8FF2A]"
-        >
-          ← Back to weygo
-        </button>
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#D8FF2A] selection:text-black">
+      <SubpageHeader activePath="/faq" />
 
-        <p className="text-xs font-bold tracking-[0.2em] text-[#D8FF2A] uppercase">
-          Help &amp; Rules
-        </p>
-        <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">
-          Frequently asked <span className="text-[#D8FF2A]">questions</span>
-        </h1>
-        <span className="mt-3 block h-[3px] w-16 rounded-full bg-[#D8FF2A]" />
+      <main className="mx-auto max-w-4xl px-4 pb-24 pt-12 sm:px-6 sm:pt-16 weygo-page-enter">
+        <div>
+          <span className="inline-flex items-center rounded-full border border-[#D8FF2A]/35 bg-[#D8FF2A]/10 px-3 py-1 text-[11px] font-bold tracking-[0.18em] text-[#D8FF2A]">
+            HELP &amp; RULES
+          </span>
+          <h1 className="mt-5 text-4xl font-black leading-[1.06] tracking-tight sm:text-5xl">
+            Frequently asked{" "}
+            <span className="text-[#D8FF2A]">questions</span>
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/70">
+            Everything about Bengaluru fuel-split math, campus routes, UPI settlement, and rider safety.
+          </p>
+        </div>
 
         <div className="mt-8">
           <input
-            type="search"
+            type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search fuel split, Presidency University, UPI, safety..."
-            className="w-full rounded-2xl border border-white/15 bg-[#111114] px-4 py-3.5 text-sm text-white placeholder-white/40 outline-none transition focus:border-[#D8FF2A]/70"
+            className="w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-3.5 text-sm text-white placeholder-white/40 outline-none transition focus:border-[#D8FF2A]/50"
           />
         </div>
 
-        <div className="mt-6 space-y-3">
-          {filtered.map((item, idx) => {
-            const isOpen = openIdx === idx;
-            return (
-              <div
-                key={item.q}
-                className="rounded-2xl border border-white/12 bg-[#111114] transition hover:border-[#D8FF2A]/40"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
-                >
-                  <div>
-                    <span className="mr-3 rounded-full border border-[#D8FF2A]/30 bg-[#D8FF2A]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#D8FF2A]">
-                      {item.tag}
-                    </span>
-                    <span className="text-base font-bold text-white sm:text-lg">
-                      {item.q}
-                    </span>
-                  </div>
-                  <span className="text-xl font-bold text-[#D8FF2A]">
-                    {isOpen ? "−" : "+"}
-                  </span>
-                </button>
-                {isOpen && (
-                  <div className="border-t border-white/10 px-6 py-4 text-sm leading-relaxed text-white/75">
-                    {item.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-          {filtered.length === 0 && (
-            <div className="rounded-2xl border border-white/10 bg-[#111114] p-6 text-sm text-white/60">
-              No matching FAQ entries. Try clearing the search filter.
+        <div className="mt-8 space-y-3">
+          {filtered.length === 0 ? (
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 text-center text-sm text-white/60">
+              No matching questions found for &ldquo;{query}&rdquo;.
             </div>
+          ) : (
+            filtered.map((item, idx) => {
+              const isOpen = openIdx === idx;
+              return (
+                <div
+                  key={item.q}
+                  className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] transition hover:border-[#D8FF2A]/35"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenIdx(isOpen ? null : idx)}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
+                  >
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="rounded-full border border-[#D8FF2A]/30 bg-[#D8FF2A]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#D8FF2A]">
+                        {item.category}
+                      </span>
+                      <span className="text-base font-bold text-white">
+                        {item.q}
+                      </span>
+                    </div>
+                    <span className="shrink-0 text-xl font-bold text-[#D8FF2A]">
+                      {isOpen ? "−" : "+"}
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div className="border-t border-white/10 px-5 py-4 text-sm leading-relaxed text-white/75 sm:px-6">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })
           )}
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/12 bg-[#111114] p-6">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#D8FF2A]/30 bg-[#D8FF2A]/10 p-7 sm:p-9">
           <div>
-            <p className="text-sm font-bold text-white">Still have a question?</p>
-            <p className="text-xs text-white/60">
-              Check live Bengaluru route splits on the main calculator.
+            <h2 className="text-xl font-bold text-white">Still have a question?</h2>
+            <p className="mt-1 text-sm text-white/75">
+              Jump straight into the Weygo web app PWA to check live routes and splits.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => navigateHome("#split")}
-            className="rounded-full bg-[#D8FF2A] px-5 py-2.5 text-xs font-extrabold text-black transition hover:brightness-110"
+          <a
+            href={PWA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-[#D8FF2A] px-6 py-3 text-sm font-bold text-black hover:brightness-95"
           >
-            Open fare estimator →
-          </button>
+            Open Weygo PWA →
+          </a>
         </div>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }
