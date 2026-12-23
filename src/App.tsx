@@ -664,7 +664,7 @@ export default function App() {
                   }}
                   className="cursor-pointer rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold text-white transition hover:scale-[1.03] group-hover:bg-[#D8FF2A] group-hover:text-black"
                 >
-                  Details ?
+                  See more
                 </button>
                 <span className="text-[11px] text-white/40">{card.meta}</span>
               </div>
