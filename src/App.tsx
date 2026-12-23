@@ -1,4 +1,7 @@
 import FaqPage from "./pages/FaqPage";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import TermsPage from "./pages/TermsPage";
+import RefundPolicyPage from "./pages/RefundPolicyPage";
 ﻿import React, { useEffect, useRef, useState } from "react";
 import {
   calculateCostShare,
@@ -230,6 +233,26 @@ export default function App() {
     }
   };
 
+  if (routePath === "/privacy" || routePath === "/terms" || routePath === "/refunds") {
+    return (
+      <div className="min-h-screen bg-[#050505] text-white">
+        <header className="sticky top-0 z-50 border-b border-white/10 bg-[#050505]/90 backdrop-blur">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+            <a href="/" onClick={(e) => { e.preventDefault(); window.history.pushState({}, "", "/"); setRoutePath("/"); window.scrollTo(0, 0); }} className="font-brand text-xl font-extrabold tracking-tight text-white">
+              weygo
+            </a>
+            <a href="/" onClick={(e) => { e.preventDefault(); window.history.pushState({}, "", "/"); setRoutePath("/"); window.scrollTo(0, 0); }} className="rounded-full border border-white/15 px-4 py-1.5 text-xs font-semibold text-white hover:border-[#D8FF2A] hover:text-[#D8FF2A]">
+              Back to Home
+            </a>
+          </div>
+        </header>
+        {routePath === "/privacy" && <PrivacyPolicyPage />}
+        {routePath === "/terms" && <TermsPage />}
+        {routePath === "/refunds" && <RefundPolicyPage />}
+      </div>
+    );
+  }
+
   if (routePath === "/faq") {
     return (
       <div className="min-h-screen bg-[#0A0A0A] text-white">
@@ -388,10 +411,9 @@ export default function App() {
             loop
             muted
             playsInline
-            preload="metadata"
-            poster="/images/phone-navigation.jpg"
+            preload="auto"
             className="h-full w-full object-cover object-center opacity-45 motion-reduce:hidden"
-          >
+           disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback">
             <source src="/hero-bg.mp4" type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/45 via-[#050505]/25 to-[#050505]" />
@@ -1094,6 +1116,16 @@ export default function App() {
                 </svg>
                 <span className="-ml-1.5 mb-[0.04em] inline-block h-[clamp(24px,3.4vw,44px)] w-[clamp(24px,3.4vw,44px)] shrink-0 rounded-[6px] bg-[#D8FF2A] shadow-[0_0_24px_rgba(216,255,42,0.55)]" />
               </span>
+            </div>
+          </div>
+        </div>
+        <div className="mx-auto max-w-6xl px-6 pb-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-zinc-400">
+            <p>© 2026 weygo · Yelahanka, Bengaluru, Karnataka, India · support@goweygo.in</p>
+            <div className="flex flex-wrap gap-5">
+              <a href="/privacy" onClick={(e) => { e.preventDefault(); window.history.pushState({}, "", "/privacy"); setRoutePath("/privacy"); window.scrollTo(0, 0); }} className="hover:text-[#D8FF2A]">Privacy Policy</a>
+              <a href="/terms" onClick={(e) => { e.preventDefault(); window.history.pushState({}, "", "/terms"); setRoutePath("/terms"); window.scrollTo(0, 0); }} className="hover:text-[#D8FF2A]">Terms &amp; Conditions</a>
+              <a href="/refunds" onClick={(e) => { e.preventDefault(); window.history.pushState({}, "", "/refunds"); setRoutePath("/refunds"); window.scrollTo(0, 0); }} className="hover:text-[#D8FF2A]">Refund &amp; Cancellation</a>
             </div>
           </div>
         </div>
