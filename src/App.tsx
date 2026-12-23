@@ -1165,13 +1165,13 @@ export default function App() {
               className="flex items-end transition-transform duration-100 ease-out will-change-transform"
               style={{ transform: `scale(${footerScale})`, transformOrigin: "center bottom", maxWidth: "100%" }}
             >
-              <span className="font-brand text-[clamp(104px,21vw,250px)] font-extrabold leading-[1.05] tracking-[-0.055em] text-white whitespace-nowrap">
+              <span className="font-brand text-[clamp(68px,17vw,96px)] sm:text-[clamp(104px,21vw,250px)] font-extrabold leading-[1.05] tracking-[-0.055em] text-white whitespace-nowrap">
                 wey
               </span>
-              <span className="font-brand text-[clamp(104px,21vw,250px)] font-extrabold leading-[1.05] tracking-[-0.055em] text-[#D8FF2A] whitespace-nowrap">
+              <span className="font-brand text-[clamp(68px,17vw,96px)] sm:text-[clamp(104px,21vw,250px)] font-extrabold leading-[1.05] tracking-[-0.055em] text-[#D8FF2A] whitespace-nowrap">
                 go
               </span>
-              <span className="relative -ml-3 sm:-ml-5 md:-ml-7 mb-[0.16em] inline-flex items-end">
+              <span className="relative -ml-2 sm:-ml-5 md:-ml-7 mb-[0.16em] inline-flex items-end">
                 <svg
                   viewBox="0 0 64 26"
                   className="h-[clamp(18px,2.5vw,32px)] w-[clamp(44px,6.2vw,84px)] shrink-0 overflow-visible"
