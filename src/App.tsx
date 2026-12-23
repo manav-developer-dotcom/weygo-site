@@ -655,12 +655,20 @@ export default function App() {
                 onMouseLeave={(e) => {
                   e.currentTarget.style.setProperty("--lr", "0px");
                 }}
-                className="weygo-lens-card group relative flex min-h-[210px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] px-7 py-7 text-center transition-colors duration-300 hover:border-white/25 lg:min-h-[236px]"
+                className="weygo-apple-card group relative flex min-h-[210px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] px-7 py-7 text-center lg:min-h-[236px]"
               >
+                {/* Subtle Framer-style ambient light (no cursor ring) */}
+                <span
+                  aria-hidden="true"
+                  className="weygo-apple-sheen pointer-events-none absolute inset-0 z-0"
+                />
+
                 {/* Resting cover */}
                 <div
-                  className={`flex flex-col items-center justify-center transition-opacity duration-300 ${
-                    isLocked ? "pointer-events-none opacity-0" : "opacity-100"
+                  className={`relative z-20 flex flex-col items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isLocked
+                      ? "pointer-events-none scale-[0.98] opacity-0"
+                      : "scale-100 opacity-100"
                   }`}
                 >
                   <h3 className="font-brand text-[21px] font-medium uppercase tracking-[0.14em] text-white lg:text-[23px]">
@@ -673,27 +681,18 @@ export default function App() {
                       e.stopPropagation();
                       toggleLockCard(card.title);
                     }}
-                    className="mt-4 inline-flex cursor-pointer items-center rounded-full border border-white/30 bg-white/[0.10] px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white/95 backdrop-blur-md transition-all duration-300 hover:border-[#D8FF2A]/70 hover:bg-white/[0.18] hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8FF2A]"
+                    className="mt-4 inline-flex cursor-pointer items-center rounded-full border border-white/25 bg-white/[0.09] px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white/95 backdrop-blur-md transition-all duration-300 hover:border-white/50 hover:bg-white/[0.16] active:scale-[0.97] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8FF2A]"
                   >
                     See more
                   </button>
                 </div>
 
-                {/* Cursor-tracked magnifier lens ring (desktop only, hidden when locked) */}
-                {!isLocked && (
-                  <span
-                    aria-hidden="true"
-                    className="weygo-lens-ring pointer-events-none absolute z-20 hidden h-[256px] w-[256px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D8FF2A]/35 bg-[#D8FF2A]/[0.03] lg:block"
-                    style={{ left: "var(--lx)", top: "var(--ly)" }}
-                  />
-                )}
-
-                {/* Internal view: masked by cursor lens on hover, or fully visible when locked */}
+                {/* Feathered radial reveal on hover; full Apple-clean lock on See more */}
                 <div
-                  className={`weygo-lens-detail absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#0D0D0D] px-7 py-7 ${
+                  className={`weygo-apple-detail absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#0B0B0B]/95 px-7 py-7 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isLocked
-                      ? "pointer-events-auto opacity-100"
-                      : "pointer-events-none opacity-100"
+                      ? "pointer-events-auto scale-100 opacity-100"
+                      : "pointer-events-none scale-[0.99] opacity-100"
                   }`}
                 >
                   <span className="text-[10px] uppercase tracking-[0.24em] text-[#D8FF2A]/85">
@@ -702,7 +701,7 @@ export default function App() {
                   <h3 className="mt-2 font-brand text-[17px] font-medium uppercase tracking-[0.14em] text-white lg:text-[18px]">
                     {card.title}
                   </h3>
-                  <span className="my-2.5 h-px w-10 bg-white/20" />
+                  <span className="my-2.5 h-px w-10 bg-white/15" />
                   <p className="max-w-[34ch] text-[12.5px] font-light leading-relaxed tracking-[0.02em] text-white/75">
                     {card.body}
                   </p>
@@ -717,7 +716,7 @@ export default function App() {
                         e.stopPropagation();
                         toggleLockCard(card.title);
                       }}
-                      className="mt-4 inline-flex cursor-pointer items-center rounded-full border border-white/25 bg-white/[0.08] px-3.5 py-1 text-[9.5px] font-medium uppercase tracking-[0.2em] text-white/80 transition hover:border-white/50 hover:text-white"
+                      className="mt-4 inline-flex cursor-pointer items-center rounded-full border border-white/25 bg-white/[0.08] px-3.5 py-1 text-[9.5px] font-medium uppercase tracking-[0.2em] text-white/85 backdrop-blur-md transition-all duration-300 hover:border-white/50 hover:bg-white/[0.15] hover:text-white active:scale-[0.97]"
                     >
                       Close
                     </button>
