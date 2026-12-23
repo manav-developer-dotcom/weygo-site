@@ -23,7 +23,7 @@ export default function EarnFuelPage() {
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <span className="inline-flex items-center rounded-full border border-[#D8FF2A]/35 bg-[#D8FF2A]/10 px-3 py-1 text-[11px] font-bold tracking-[0.18em] text-[#D8FF2A]">
-              EARN FUEL
+              SPLIT FUEL
             </span>
             <h1 className="mt-5 text-4xl font-black leading-[1.06] tracking-tight sm:text-5xl">
               Turn empty seats into{" "}
@@ -32,7 +32,7 @@ export default function EarnFuelPage() {
             <p className="mt-5 text-base leading-relaxed text-white/70 sm:text-lg">
               You burn the same petrol riding solo from Yelahanka or Hebbal to Rajan Kunte.
               Sharing your empty seat keeps costs fair under Weygo&apos;s{" "}
-              <span className="font-semibold text-white">1.30x cost-recovery cap</span>.
+              <span className="font-semibold text-white">actual fuel-split cap (no markup)</span>.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
@@ -135,7 +135,7 @@ export default function EarnFuelPage() {
                 <div className="mt-2 text-3xl font-black text-white">
                   ₹{cappedSharePerSeat}
                 </div>
-                <div className="mt-1 text-xs text-white/55">Capped at 1.30x</div>
+                <div className="mt-1 text-xs text-white/55">Actual fuel split</div>
               </div>
               <div className="rounded-2xl border border-[#D8FF2A]/35 bg-[#D8FF2A]/10 p-5">
                 <div className="text-xs font-semibold uppercase tracking-wider text-[#D8FF2A]">

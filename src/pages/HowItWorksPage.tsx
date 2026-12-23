@@ -16,7 +16,7 @@ const STEPS = [
     num: "02",
     title: "Match & approve your peer",
     tag: "Manual control",
-    desc: "See the exact capped fuel-split estimate upfront (₹110.90/L Bengaluru petrol benchmark, 1.30x hard cap). Both rider and passenger approve each other before pickup.",
+    desc: "See the exact capped fuel-split estimate upfront (₹110.90/L Bengaluru petrol benchmark, zero-markup fuel split). Both rider and passenger approve each other before pickup.",
     image: "/images/campus-group.jpg",
     alt: "Students meeting on campus",
   },

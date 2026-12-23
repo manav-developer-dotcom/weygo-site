@@ -13,8 +13,8 @@ const PILLARS = [
     desc: "Rides center around public, well-lit junctions like Yelahanka New Town, Hebbal Flyover, and Rajan Kunte Circle — never random alleys.",
   },
   {
-    title: "Cost-recovery cap (1.30x)",
-    desc: "Built-in fare limits prevent commercial gig-style behavior and keep every trip grounded in respectful student fuel sharing.",
+    title: "Actual fuel-split cap (1.0x)",
+    desc: "Built-in fuel-split limits prevent commercial gig-style behavior and keep every trip grounded in respectful student fuel sharing.",
   },
   {
     title: "Helmet-first culture",

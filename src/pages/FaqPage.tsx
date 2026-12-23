@@ -8,7 +8,7 @@ const FAQS = [
   {
     category: "Fuel & Pricing",
     q: "How is the fuel split calculated?",
-    a: "Splits are calculated from road distance, Bengaluru crawl time, and current petrol pricing (₹110.90/L), capped strictly at 1.30x base fuel recovery so nobody profits off a ride.",
+    a: "Splits are calculated from road distance, Bengaluru crawl time, and current petrol pricing (₹110.90/L), split strictly at actual fuel cost (zero markup) so nobody profits off a ride.",
   },
   {
     category: "Campus & Routes",
@@ -18,7 +18,7 @@ const FAQS = [
   {
     category: "Fuel & Pricing",
     q: "Is there surge pricing during rain or exam week?",
-    a: "No. Weygo is strictly peer-to-peer fuel sharing with a hard 1.30x cost-recovery cap, so prices stay predictable even during traffic or bad weather.",
+    a: "No. Weygo is strictly peer-to-peer fuel sharing with a strict actual fuel-cost cap, so prices stay predictable even during traffic or bad weather.",
   },
   {
     category: "Safety",

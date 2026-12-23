@@ -97,7 +97,7 @@ const POLICY_ROWS = [
     title: "Terms & Conditions",
     desc: "Peer-to-peer fuel splitting, 0% fee, and direct UPI/cash settlement.",
     detail:
-      "weygo is a non-commercial peer commute coordination tool. Cost shares are strictly capped at 1.30x base fuel recovery based on Bengaluru petrol rates (₹110.90/L) with zero platform commission.",
+      "weygo is a non-commercial peer commute coordination tool. Cost shares are strictly capped at actual fuel cost split (1.0x, zero markup) based on Bengaluru petrol rates (₹110.90/L) with zero platform commission.",
   },
   {
     title: "Privacy Policy",
