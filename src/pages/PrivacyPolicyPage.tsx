@@ -1,4 +1,4 @@
-﻿export default function PrivacyPolicyPage() {
+export default function PrivacyPolicyPage() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-16 text-zinc-200">
       <p className="text-xs font-semibold uppercase tracking-widest text-[#D8FF2A]">Legal</p>
@@ -44,7 +44,7 @@
           </p>
           <ul className="mt-2 space-y-1 text-zinc-300">
             <li><strong className="text-white">Name:</strong> Manav B Dutta (Founder &amp; Grievance Officer)</li>
-            <li><strong className="text-white">Entity:</strong> weygo, Yelahanka, Bengaluru, Karnataka, India</li>
+            <li><strong className="text-white">Entity:</strong> weygo · Operated by Humansense, India</li>
             <li><strong className="text-white">Email:</strong> support@goweygo.in</li>
           </ul>
         </section>
