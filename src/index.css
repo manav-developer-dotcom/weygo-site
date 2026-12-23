@@ -270,7 +270,8 @@ section h1 {
 .weygo-spot-glow,
 .weygo-spot-detail {
   opacity: 0;
-  transition: opacity 220ms ease;
+  visibility: hidden;
+  transition: opacity 220ms ease, visibility 220ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .weygo-spot-card:hover:not([data-locked="true"]) {
@@ -279,20 +280,23 @@ section h1 {
   .weygo-spot-card:hover:not([data-locked="true"]) .weygo-spot-glow,
   .weygo-spot-card:hover:not([data-locked="true"]) .weygo-spot-detail {
     opacity: var(--lo);
+    visibility: visible;
   }
 }
-/* Touch / iPad / mobile: never keep sticky hover after Close */
 @media (hover: none), (pointer: coarse) {
   .weygo-spot-glow,
   .weygo-spot-detail {
     opacity: 0 !important;
+    visibility: hidden !important;
   }
 }
 .weygo-spot-card[data-locked="true"] .weygo-spot-detail {
   opacity: 1 !important;
+  visibility: visible !important;
 }
 .weygo-spot-card[data-locked="true"] .weygo-spot-glow {
   opacity: 0 !important;
+  visibility: hidden !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .weygo-spot-card,

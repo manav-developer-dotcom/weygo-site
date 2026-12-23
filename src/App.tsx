@@ -703,7 +703,7 @@ export default function App() {
                 {/* Internal view: visible only when locked or mouse-hovered */}
                 <div
                   className={`weygo-spot-detail absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#0B0B0B] px-7 py-7 ${
-                    isLocked ? "pointer-events-auto" : "pointer-events-none invisible"
+                    isLocked ? "pointer-events-auto" : "pointer-events-none"
                   }`}
                 >
                   <span className="text-[10px] uppercase tracking-[0.24em] text-[#D8FF2A]/85">
