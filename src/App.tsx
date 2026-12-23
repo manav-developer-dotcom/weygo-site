@@ -654,36 +654,49 @@ export default function App() {
           {FEATURE_CARDS.map((card) => (
             <div
               key={card.title}
-              onClick={() => setSelectedFeature(card)}
-              className="group cursor-pointer flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0A0A0A] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#D8FF2A]/70 hover:shadow-[0_0_28px_rgba(216,255,42,0.16)]"
+              onClick={() => {
+                cancelDwell();
+                setSelectedFeature(card);
+              }}
+              onMouseEnter={() => startDwell(card)}
+              onMouseLeave={cancelDwell}
+              className="group relative flex min-h-[168px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] p-6 transition-colors duration-300 hover:border-white/25 lg:min-h-[190px]"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-[18px] font-bold text-white transition group-hover:text-[#D8FF2A]">
+                  <h3 className="text-[20px] font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-[#D8FF2A]">
                     {card.title}
                   </h3>
-                  <span className="shrink-0 rounded-full border border-[#D8FF2A]/30 bg-[#D8FF2A]/10 px-2.5 py-1 text-[10px] font-bold text-[#D8FF2A]">
+                  <span className="shrink-0 rounded-full border border-white/15 px-2.5 py-1 text-[10px] font-semibold text-white/60 transition-colors duration-300 group-hover:border-[#D8FF2A]/40 group-hover:text-[#D8FF2A]">
                     {card.pill}
                   </span>
                 </div>
-                <p className="mt-3 text-[13px] leading-relaxed text-white/60">
+                <p className="mt-3 text-[13px] leading-relaxed text-white/60 transition-all duration-300 lg:max-h-0 lg:overflow-hidden lg:opacity-0 lg:group-hover:max-h-40 lg:group-hover:opacity-100">
                   {card.body}
                 </p>
               </div>
 
-              <div className="mt-7 flex items-center justify-between">
+              <div className="mt-6 flex items-center justify-between">
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedFeature(card);
                   }}
-                  className="cursor-pointer rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold text-white transition hover:scale-[1.03] group-hover:bg-[#D8FF2A] group-hover:text-black"
+                  className="cursor-pointer rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#D8FF2A] hover:text-black lg:hidden"
                 >
                   See more
                 </button>
-                <span className="text-[11px] text-white/40">{card.meta}</span>
+                <span className="hidden text-[11px] text-white/45 transition-opacity duration-300 lg:inline lg:opacity-0 lg:group-hover:opacity-100">
+                  {card.meta} · Click or hold to expand
+                </span>
+                <span className="text-[11px] text-white/40 lg:hidden">{card.meta}</span>
               </div>
+
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-0 hidden h-[2px] w-0 bg-[#D8FF2A] transition-[width] ease-linear lg:block lg:group-hover:w-full lg:group-hover:duration-[1250ms]"
+              />
             </div>
           ))}
         </div>
