@@ -663,21 +663,19 @@ export default function App() {
               className="group relative flex min-h-[240px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] px-7 py-8 transition-colors duration-300 hover:border-white/30 lg:min-h-[280px] lg:items-center lg:justify-center lg:text-center"
             >
               <div className="flex w-full flex-col lg:items-center">
-                <span className="text-[10px] uppercase tracking-[0.22em] text-white/45 transition-colors duration-300 group-hover:text-[#D8FF2A]">
+                <span className="inline-flex rounded-full border border-[#D8FF2A]/35 bg-[#D8FF2A]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D8FF2A] transition-colors duration-300 group-hover:border-[#D8FF2A]/70 group-hover:bg-[#D8FF2A]/15">
                   {card.pill}
                 </span>
 
-                <h3 className="mt-2.5 font-brand text-[22px] font-semibold tracking-[-0.02em] text-white transition-colors duration-300 group-hover:text-[#D8FF2A] lg:text-[24px]">
+                <h3 className="mt-3 font-brand text-[22px] font-semibold tracking-[-0.02em] text-white transition-colors duration-300 group-hover:text-[#D8FF2A] lg:text-[24px]">
                   {card.title}
                 </h3>
 
-                <span className="mt-4 h-px w-8 bg-white/15 transition-all duration-300 group-hover:w-14 group-hover:bg-[#D8FF2A]/70" />
-
-                <p className="mt-4 max-w-[30ch] text-[13px] leading-relaxed text-white/65 transition-all duration-300 lg:max-h-0 lg:overflow-hidden lg:opacity-0 lg:group-hover:max-h-40 lg:group-hover:opacity-100">
+                <p className="mt-3 max-w-[30ch] text-[13px] leading-relaxed text-white/65 transition-all duration-300 lg:max-h-0 lg:overflow-hidden lg:opacity-0 lg:group-hover:max-h-40 lg:group-hover:opacity-100">
                   {card.body}
                 </p>
 
-                <span className="mt-3 text-[10px] uppercase tracking-[0.18em] text-white/40 transition-opacity duration-300 lg:opacity-0 lg:group-hover:opacity-100">
+                <span className="mt-3.5 inline-flex rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[10px] font-medium tracking-[0.12em] text-white/60 transition-all duration-300 lg:opacity-0 lg:group-hover:opacity-100">
                   {card.meta}
                 </span>
               </div>
@@ -694,7 +692,9 @@ export default function App() {
                 >
                   See more
                 </button>
-                <span className="text-[11px] text-white/40">{card.meta}</span>
+                <span className="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 text-[10px] text-white/55">
+                  {card.meta}
+                </span>
               </div>
 
               {/* Desktop 1.25s dwell progress line */}
