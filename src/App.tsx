@@ -641,41 +641,41 @@ export default function App() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURE_CARDS.map((card) => {
             const isLocked = Boolean(lockedCards[card.title]);
-            const isHovered = hoveredCard === card.title;
+            const isHovered = hoveredCard === card.title && !isLocked;
             const showDetail = isLocked || isHovered;
 
             return (
               <div
                 key={card.title}
                 data-locked={isLocked ? "true" : "false"}
-                onMouseEnter={(e) => {
-                  if (isLocked) return;
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== "mouse" || isLocked) return;
                   const rect = e.currentTarget.getBoundingClientRect();
                   e.currentTarget.style.setProperty("--lx", `${e.clientX - rect.left}px`);
                   e.currentTarget.style.setProperty("--ly", `${e.clientY - rect.top}px`);
                   e.currentTarget.style.setProperty("--lo", "1");
                   setHoveredCard(card.title);
                 }}
-                onMouseMove={(e) => {
-                  if (isLocked) return;
+                onPointerMove={(e) => {
+                  if (e.pointerType !== "mouse" || isLocked) return;
                   const rect = e.currentTarget.getBoundingClientRect();
                   e.currentTarget.style.setProperty("--lx", `${e.clientX - rect.left}px`);
                   e.currentTarget.style.setProperty("--ly", `${e.clientY - rect.top}px`);
                 }}
-                onMouseLeave={(e) => {
+                onPointerLeave={(e) => {
                   e.currentTarget.style.setProperty("--lo", "0");
                   e.currentTarget.style.setProperty("--lx", "50%");
                   e.currentTarget.style.setProperty("--ly", "50%");
                   setHoveredCard((prev) => (prev === card.title ? null : prev));
                 }}
-                className="weygo-spot-card relative flex min-h-[210px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] px-7 py-7 text-center hover:border-white/25 lg:min-h-[236px]"
+                className="weygo-spot-card relative flex min-h-[210px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] px-7 py-7 text-center lg:min-h-[236px]"
               >
                 <span
                   aria-hidden="true"
                   className="weygo-spot-glow pointer-events-none absolute inset-0 z-0"
                 />
 
-                {/* Resting cover */}
+                {/* Resting cover: strictly hidden when locked or mouse-hovered */}
                 <div
                   className={`relative z-20 flex flex-col items-center justify-center transition-opacity duration-200 ${
                     showDetail ? "pointer-events-none opacity-0" : "opacity-100"
@@ -689,8 +689,12 @@ export default function App() {
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
-                      toggleLockCard(card.title);
+                      e.currentTarget.blur();
                       setHoveredCard(null);
+                      setLockedCards((prev) => ({
+                        ...prev,
+                        [card.title]: !prev[card.title],
+                      }));
                     }}
                     className="mt-4 inline-flex cursor-pointer items-center rounded-full border border-white/25 bg-white/[0.09] px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white/95 backdrop-blur-md transition-all duration-300 hover:border-white/50 hover:bg-white/[0.16] active:scale-[0.97] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8FF2A]"
                   >
@@ -698,10 +702,10 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* Internal view: deterministic hover spotlight or locked full view */}
+                {/* Internal view: visible only when locked or mouse-hovered */}
                 <div
                   className={`weygo-spot-detail absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#0B0B0B] px-7 py-7 ${
-                    isLocked ? "pointer-events-auto" : "pointer-events-none"
+                    isLocked ? "pointer-events-auto" : "pointer-events-none invisible"
                   }`}
                 >
                   <span className="text-[10px] uppercase tracking-[0.24em] text-[#D8FF2A]/85">
@@ -723,7 +727,12 @@ export default function App() {
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
-                        toggleLockCard(card.title);
+                        e.currentTarget.blur();
+                        setHoveredCard(null);
+                        setLockedCards((prev) => ({
+                          ...prev,
+                          [card.title]: false,
+                        }));
                       }}
                       className="mt-4 inline-flex cursor-pointer items-center rounded-full border border-white/25 bg-white/[0.08] px-3.5 py-1 text-[9.5px] font-medium uppercase tracking-[0.2em] text-white/85 backdrop-blur-md transition-all duration-300 hover:border-white/50 hover:bg-white/[0.15] hover:text-white active:scale-[0.97]"
                     >
