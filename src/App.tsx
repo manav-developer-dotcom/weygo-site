@@ -660,39 +660,44 @@ export default function App() {
               }}
               onMouseEnter={() => startDwell(card)}
               onMouseLeave={cancelDwell}
-              className="group relative flex min-h-[168px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] p-6 transition-colors duration-300 hover:border-white/25 lg:min-h-[190px]"
+              className="group relative flex min-h-[240px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] px-7 py-8 transition-colors duration-300 hover:border-white/30 lg:min-h-[280px] lg:items-center lg:justify-center lg:text-center"
             >
-              <div>
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-[20px] font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-[#D8FF2A]">
-                    {card.title}
-                  </h3>
-                  <span className="shrink-0 rounded-full border border-white/15 px-2.5 py-1 text-[10px] font-semibold text-white/60 transition-colors duration-300 group-hover:border-[#D8FF2A]/40 group-hover:text-[#D8FF2A]">
-                    {card.pill}
-                  </span>
-                </div>
-                <p className="mt-3 text-[13px] leading-relaxed text-white/60 transition-all duration-300 lg:max-h-0 lg:overflow-hidden lg:opacity-0 lg:group-hover:max-h-40 lg:group-hover:opacity-100">
+              <div className="flex w-full flex-col lg:items-center">
+                <span className="text-[10px] uppercase tracking-[0.22em] text-white/45 transition-colors duration-300 group-hover:text-[#D8FF2A]">
+                  {card.pill}
+                </span>
+
+                <h3 className="mt-2.5 font-brand text-[22px] font-semibold tracking-[-0.02em] text-white transition-colors duration-300 group-hover:text-[#D8FF2A] lg:text-[24px]">
+                  {card.title}
+                </h3>
+
+                <span className="mt-4 h-px w-8 bg-white/15 transition-all duration-300 group-hover:w-14 group-hover:bg-[#D8FF2A]/70" />
+
+                <p className="mt-4 max-w-[30ch] text-[13px] leading-relaxed text-white/65 transition-all duration-300 lg:max-h-0 lg:overflow-hidden lg:opacity-0 lg:group-hover:max-h-40 lg:group-hover:opacity-100">
                   {card.body}
                 </p>
+
+                <span className="mt-3 text-[10px] uppercase tracking-[0.18em] text-white/40 transition-opacity duration-300 lg:opacity-0 lg:group-hover:opacity-100">
+                  {card.meta}
+                </span>
               </div>
 
-              <div className="mt-6 flex items-center justify-between">
+              {/* Mobile & iPad: tap-friendly See more */}
+              <div className="mt-6 flex items-center justify-between lg:hidden">
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedFeature(card);
                   }}
-                  className="cursor-pointer rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#D8FF2A] hover:text-black lg:hidden"
+                  className="cursor-pointer rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#D8FF2A] hover:text-black"
                 >
                   See more
                 </button>
-                <span className="hidden text-[11px] text-white/45 transition-opacity duration-300 lg:inline lg:opacity-0 lg:group-hover:opacity-100">
-                  {card.meta} · Click or hold to expand
-                </span>
-                <span className="text-[11px] text-white/40 lg:hidden">{card.meta}</span>
+                <span className="text-[11px] text-white/40">{card.meta}</span>
               </div>
 
+              {/* Desktop 1.25s dwell progress line */}
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute bottom-0 left-0 hidden h-[2px] w-0 bg-[#D8FF2A] transition-[width] ease-linear lg:block lg:group-hover:w-full lg:group-hover:duration-[1250ms]"
