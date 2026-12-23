@@ -650,7 +650,7 @@ export default function App() {
           </p>
         </div>
 
-        <div className="weygo-leaf-grid mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURE_CARDS.map((card) => (
             <div
               key={card.title}
@@ -658,39 +658,50 @@ export default function App() {
                 cancelDwell();
                 setSelectedFeature(card);
               }}
-              className="weygo-leaf-card group relative flex min-h-[210px] cursor-pointer flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0A0A0A] px-7 py-7 text-center hover:border-white/25 hover:bg-[#0E0E0E] lg:min-h-[236px]"
+              className="group relative flex min-h-[210px] cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] px-7 py-7 text-center transition-colors duration-500 hover:border-white/25 hover:bg-[#0C0C0C] lg:min-h-[236px]"
             >
-              <h3 className="font-brand text-[21px] font-medium uppercase tracking-[0.14em] text-white transition-transform duration-500 ease-out group-hover:-translate-y-0.5 lg:text-[23px]">
-                {card.title}
-              </h3>
+              {/* Resting cover: dissolves out in place on hover */}
+              <div className="weygo-dissolve-cover flex flex-col items-center justify-center group-hover:pointer-events-none group-hover:opacity-0 group-hover:blur-[3px]">
+                <h3 className="font-brand text-[21px] font-medium uppercase tracking-[0.14em] text-white lg:text-[23px]">
+                  {card.title}
+                </h3>
 
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  cancelDwell();
-                  setSelectedFeature(card);
-                }}
-                onMouseEnter={() => startDwell(card)}
-                onMouseLeave={cancelDwell}
-                onFocus={() => startDwell(card)}
-                onBlur={cancelDwell}
-                className="peer relative mt-4 inline-flex cursor-pointer items-center overflow-hidden rounded-full border border-white/30 bg-white/[0.10] px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white/95 backdrop-blur-md transition-all duration-300 hover:border-[#D8FF2A]/70 hover:bg-white/[0.18] hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8FF2A]"
-              >
-                <span className="relative z-10">See more</span>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 left-0 hidden w-0 bg-[#D8FF2A]/30 transition-[width] ease-linear lg:block lg:peer-hover:w-full lg:peer-hover:duration-[1150ms]"
-                />
-              </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    cancelDwell();
+                    setSelectedFeature(card);
+                  }}
+                  onMouseEnter={() => startDwell(card)}
+                  onMouseLeave={cancelDwell}
+                  onFocus={() => startDwell(card)}
+                  onBlur={cancelDwell}
+                  className="peer relative mt-4 inline-flex cursor-pointer items-center overflow-hidden rounded-full border border-white/30 bg-white/[0.10] px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white/95 backdrop-blur-md transition-all duration-300 hover:border-[#D8FF2A]/70 hover:bg-white/[0.18] hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8FF2A]"
+                >
+                  <span className="relative z-10">See more</span>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 hidden w-0 bg-[#D8FF2A]/30 transition-[width] ease-linear lg:block lg:peer-hover:w-full lg:peer-hover:duration-[1150ms]"
+                  />
+                </button>
+              </div>
 
-              <div className="max-h-0 w-full overflow-hidden opacity-0 transition-all duration-500 ease-out group-hover:mt-4 group-hover:max-h-40 group-hover:opacity-100">
-                <p className="mx-auto max-w-[32ch] text-[12.5px] font-light leading-relaxed tracking-[0.02em] text-white/70">
+              {/* Internal detail: dissolves in over the exact same frame */}
+              <div className="weygo-dissolve-detail pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-7 py-7 opacity-0 blur-[3px] group-hover:opacity-100 group-hover:blur-0">
+                <span className="text-[10px] uppercase tracking-[0.24em] text-[#D8FF2A]/85">
+                  {card.pill}
+                </span>
+                <h3 className="mt-2 font-brand text-[18px] font-medium uppercase tracking-[0.14em] text-white lg:text-[19px]">
+                  {card.title}
+                </h3>
+                <span className="my-3 h-px w-10 bg-white/20" />
+                <p className="max-w-[34ch] text-[12.5px] font-light leading-relaxed tracking-[0.02em] text-white/75">
                   {card.body}
                 </p>
-                <p className="mt-2.5 text-[10px] uppercase tracking-[0.2em] text-white/45">
+                <span className="mt-3 text-[10px] uppercase tracking-[0.22em] text-white/45">
                   {card.meta}
-                </p>
+                </span>
               </div>
             </div>
           ))}

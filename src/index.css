@@ -215,24 +215,21 @@ section h1 {
     will-change: auto;
   }
 }
-/* === WEYGO Leaf-Turn Feature Cards === */
-.weygo-leaf-grid {
-  perspective: 1400px;
-}
-.weygo-leaf-card {
-  transform-style: preserve-3d;
-  transform-origin: left center;
-  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1), border-color 350ms ease, background-color 350ms ease;
-}
 @media (min-width: 1024px) {
-  .weygo-leaf-card:hover {
-    transform: rotateY(-5.5deg) rotateX(1.5deg) translateZ(6px);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .weygo-leaf-card,
-  .weygo-leaf-card:hover {
-    transform: none !important;
+}
+/* === WEYGO Editorial Dissolve Cards === */
+.weygo-dissolve-cover,
+.weygo-dissolve-detail {
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, filter;
+}
+@media (prefers-reduced-motion: reduce) {
+  .weygo-dissolve-cover,
+  .weygo-dissolve-detail {
     transition: none !important;
+    filter: none !important;
   }
 }
