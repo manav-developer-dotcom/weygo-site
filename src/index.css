@@ -249,10 +249,15 @@ section h1 {
     pointer-events: none;
   }
     opacity: 1;
+
+@media (prefers-reduced-motion: reduce) {
+  .weygo-spot-card,
+  .weygo-spot-glow,
+  .weygo-spot-detail {
+    transition: none !important;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-}
+
 /* === WEYGO Deterministic Spotlight & Lock Reveal === */
 .weygo-spot-card {
   --lx: 50%;
@@ -281,11 +286,4 @@ section h1 {
 }
 .weygo-spot-card[data-locked="true"] .weygo-spot-glow {
   opacity: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .weygo-spot-card,
-  .weygo-spot-glow,
-  .weygo-spot-detail {
-    transition: none !important;
-  }
 }
