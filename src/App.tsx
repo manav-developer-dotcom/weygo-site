@@ -149,6 +149,22 @@ export default function App() {
     "Safety & Rider Verification"
   );
   const [routePath, setRoutePath] = useState(() => window.location.pathname);
+  const dwellTimerRef = useRef<number | null>(null);
+  const startDwell = (card: (typeof FEATURE_CARDS)[number]) => {
+    if (window.matchMedia("(min-width: 1024px)").matches) {
+      if (dwellTimerRef.current) window.clearTimeout(dwellTimerRef.current);
+      dwellTimerRef.current = window.setTimeout(() => {
+        setSelectedFeature(card);
+        dwellTimerRef.current = null;
+      }, 1250);
+    }
+  };
+  const cancelDwell = () => {
+    if (dwellTimerRef.current) {
+      window.clearTimeout(dwellTimerRef.current);
+      dwellTimerRef.current = null;
+    }
+  };
   useEffect(() => {
     const onPop = () => setRoutePath(window.location.pathname);
     window.addEventListener("popstate", onPop);
