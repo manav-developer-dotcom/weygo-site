@@ -238,9 +238,7 @@ export default function App() {
       <div className="min-h-screen bg-[#050505] text-white">
         <header className="sticky top-0 z-50 border-b border-white/10 bg-[#050505]/90 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-            <a href="/" onClick={(e) => { e.preventDefault(); window.history.pushState({}, "", "/"); setRoutePath("/"); window.scrollTo(0, 0); }} className="font-brand text-xl font-extrabold tracking-tight text-white">
-              weygo
-            </a>
+            <a href="/" onClick={(e) => { e.preventDefault(); window.history.pushState({}, "", "/"); setRoutePath("/"); window.scrollTo(0, 0); }} className="inline-flex items-center"><WeygoLogo size="sm" /></a>
             <a href="/" onClick={(e) => { e.preventDefault(); window.history.pushState({}, "", "/"); setRoutePath("/"); window.scrollTo(0, 0); }} className="rounded-full border border-white/15 px-4 py-1.5 text-xs font-semibold text-white hover:border-[#D8FF2A] hover:text-[#D8FF2A]">
               Back to Home
             </a>
