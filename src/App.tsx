@@ -151,60 +151,6 @@ export default function App() {
   const [routePath, setRoutePath] = useState(() => window.location.pathname);
   const [lockedCards, setLockedCards] = useState<Record<string, boolean>>({});
   const [hoveredCard, setHoveredCard] = useState<string | null>(null);
-  const toggleLockCard = (title: string) =>
-    setLockedCards((prev) => ({ ...prev, [title]: !prev[title] }));
-  useEffect(() => {
-    const onPop = () => setRoutePath(window.location.pathname);
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
-  }, []);
-  const footerLogoRef = useRef<HTMLDivElement | null>(null);
-  const [footerScale, setFooterScale] = useState(0.76);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const el = footerLogoRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      const raw = (vh - rect.top) / (vh * 0.85);
-      const clamped = Math.max(0, Math.min(1, raw));
-      setFooterScale(0.82 + clamped * 0.36); // smoothly grows from 0.82 -> 1.18
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
-    const handleMove = (e: MouseEvent) => {
-      const rect = el.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      setTilt({
-        rx: -y * 16,
-        ry: x * 20,
-        tx: x * 18,
-        ty: y * 12,
-      });
-    };
-    const handleLeave = () => setTilt({ rx: 0, ry: 0, tx: 0, ty: 0 });
-    el.addEventListener("mousemove", handleMove);
-    el.addEventListener("mouseleave", handleLeave);
-    return () => {
-      el.removeEventListener("mousemove", handleMove);
-      el.removeEventListener("mouseleave", handleLeave);
-    };
-  }, []);
-
-  const handleWebSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = query.trim();
-    if (!q) return;
-    window.open(SEARCH_URLS[engine] + encodeURIComponent(q), "_blank", "noopener");
-  };
 
   const handleEstimate = async () => {
     if (!pickup.trim() || !drop.trim()) return;
