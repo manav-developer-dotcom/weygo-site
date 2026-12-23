@@ -152,22 +152,6 @@ export default function App() {
   const [lockedCards, setLockedCards] = useState<Record<string, boolean>>({});
   const toggleLockCard = (title: string) =>
     setLockedCards((prev) => ({ ...prev, [title]: !prev[title] }));
-  const dwellTimerRef = useRef<number | null>(null);
-  const startDwell = (card: (typeof FEATURE_CARDS)[number]) => {
-    if (window.matchMedia("(min-width: 1024px)").matches) {
-      if (dwellTimerRef.current) window.clearTimeout(dwellTimerRef.current);
-      dwellTimerRef.current = window.setTimeout(() => {
-        setSelectedFeature(card);
-        dwellTimerRef.current = null;
-      }, 1150);
-    }
-  };
-  const cancelDwell = () => {
-    if (dwellTimerRef.current) {
-      window.clearTimeout(dwellTimerRef.current);
-      dwellTimerRef.current = null;
-    }
-  };
   useEffect(() => {
     const onPop = () => setRoutePath(window.location.pathname);
     window.addEventListener("popstate", onPop);
@@ -687,7 +671,6 @@ export default function App() {
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
-                      cancelDwell();
                       toggleLockCard(card.title);
                     }}
                     className="mt-4 inline-flex cursor-pointer items-center rounded-full border border-white/30 bg-white/[0.10] px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white/95 backdrop-blur-md transition-all duration-300 hover:border-[#D8FF2A]/70 hover:bg-white/[0.18] hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8FF2A]"
