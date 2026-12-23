@@ -157,7 +157,7 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
   const footerLogoRef = useRef<HTMLDivElement | null>(null);
-  const [footerScale, setFooterScale] = useState(0.76);
+  const [footerScale, setFooterScale] = useState(0.68);
 
   useEffect(() => {
     const onScroll = () => {
@@ -167,7 +167,7 @@ export default function App() {
       const vh = window.innerHeight || 800;
       const raw = (vh - rect.top) / (vh * 0.85);
       const clamped = Math.max(0, Math.min(1, raw));
-      setFooterScale(0.82 + clamped * 0.36); // smoothly grows from 0.82 -> 1.18
+      const maxScale = window.innerWidth < 640 ? 0.96 : 1.16; setFooterScale(Math.min(maxScale, 0.72 + clamped * 0.32)); // smoothly grows from 0.82 -> 1.18
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -1163,7 +1163,7 @@ export default function App() {
           >
             <div
               className="flex items-end transition-transform duration-100 ease-out will-change-transform"
-              style={{ transform: `scale(${footerScale})`, transformOrigin: "center bottom" }}
+              style={{ transform: `scale(${footerScale})`, transformOrigin: "center bottom", maxWidth: "100%" }}
             >
               <span className="font-brand text-[clamp(104px,21vw,250px)] font-extrabold leading-[1.05] tracking-[-0.055em] text-white whitespace-nowrap">
                 wey
