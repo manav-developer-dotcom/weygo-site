@@ -234,34 +234,31 @@ section h1 {
 }
 @media (prefers-reduced-motion: reduce) {
 }
-/* === WEYGO Smooth Layer-Separated Reveal === */
+
+@media (hover: hover) and (pointer: fine) {
+}
+@media (hover: hover) and (pointer: fine) {
+}
+@media (hover: hover) and (pointer: fine) {
+}
+@media (prefers-reduced-motion: reduce) {
+}
+/* === WEYGO Deterministic Layer Reveal === */
 .weygo-apple-card {
   --lx: 50%;
   --ly: 50%;
   --lr: 0px;
   transition:
-    border-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 560ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-@media (hover: hover) and (pointer: fine) {
-  .weygo-apple-card:hover:not([data-locked="true"]) {
-    --lr: 190px;
-    border-color: rgba(255, 255, 255, 0.24);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-  }
+    border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 460ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .weygo-apple-cover {
+  opacity: 1;
+  transform: scale(1);
   transition:
-    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-@media (hover: hover) and (pointer: fine) {
-  .weygo-apple-card:hover:not([data-locked="true"]) .weygo-apple-cover {
-    opacity: 0;
-    transform: scale(0.985);
-    pointer-events: none;
-  }
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .weygo-apple-sheen {
   background: radial-gradient(
@@ -271,15 +268,11 @@ section h1 {
     transparent 74%
   );
   opacity: 0;
-  transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-@media (hover: hover) and (pointer: fine) {
-  .weygo-apple-card:hover:not([data-locked="true"]) .weygo-apple-sheen {
-    opacity: 1;
-  }
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .weygo-apple-detail {
   background-color: #0B0B0B;
+  opacity: 0;
   -webkit-mask-image: radial-gradient(
     circle var(--lr) at var(--lx) var(--ly),
     rgba(0, 0, 0, 1) 0%,
@@ -292,21 +285,39 @@ section h1 {
     rgba(0, 0, 0, 0.72) 55%,
     rgba(0, 0, 0, 0) 100%
   );
-  transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .weygo-apple-card:hover:not([data-locked="true"]) {
+    --lr: 190px;
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+  .weygo-apple-card:hover:not([data-locked="true"]) .weygo-apple-cover {
+    opacity: 0;
+    transform: scale(0.985);
+    pointer-events: none;
+  }
+  .weygo-apple-card:hover:not([data-locked="true"]) .weygo-apple-sheen {
+    opacity: 1;
+  }
+  .weygo-apple-card:hover:not([data-locked="true"]) .weygo-apple-detail {
+    opacity: 1;
+  }
 }
 .weygo-apple-card[data-locked="true"] .weygo-apple-cover {
   opacity: 0;
   transform: scale(0.98);
   pointer-events: none;
 }
+.weygo-apple-card[data-locked="true"] .weygo-apple-sheen {
+  opacity: 0;
+}
 .weygo-apple-card[data-locked="true"] .weygo-apple-detail {
   -webkit-mask-image: none;
   mask-image: none;
   opacity: 1;
   pointer-events: auto;
-}
-.weygo-apple-card[data-locked="true"] .weygo-apple-sheen {
-  opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   .weygo-apple-card,

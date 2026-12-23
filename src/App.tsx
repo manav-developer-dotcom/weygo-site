@@ -654,6 +654,8 @@ export default function App() {
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.setProperty("--lr", "0px");
+                  e.currentTarget.style.setProperty("--lx", "50%");
+                  e.currentTarget.style.setProperty("--ly", "50%");
                 }}
                 className="weygo-apple-card group relative flex min-h-[210px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] px-7 py-7 text-center lg:min-h-[236px]"
               >
