@@ -657,18 +657,15 @@ export default function App() {
                 }}
                 className="weygo-apple-card group relative flex min-h-[210px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] px-7 py-7 text-center lg:min-h-[236px]"
               >
-                {/* Subtle Framer-style ambient light (no cursor ring) */}
                 <span
                   aria-hidden="true"
                   className="weygo-apple-sheen pointer-events-none absolute inset-0 z-0"
                 />
 
-                {/* Resting cover */}
+                {/* Resting cover: fades cleanly out on hover or lock so zero text bleeds */}
                 <div
-                  className={`relative z-20 flex flex-col items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isLocked
-                      ? "pointer-events-none scale-[0.98] opacity-0"
-                      : "scale-100 opacity-100"
+                  className={`weygo-apple-cover relative z-20 flex flex-col items-center justify-center ${
+                    isLocked ? "pointer-events-none opacity-0" : "opacity-100"
                   }`}
                 >
                   <h3 className="font-brand text-[21px] font-medium uppercase tracking-[0.14em] text-white lg:text-[23px]">
@@ -687,12 +684,12 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* Feathered radial reveal on hover; full Apple-clean lock on See more */}
+                {/* Internal view: solid backdrop with soft radial reveal on hover, full lock on See more */}
                 <div
-                  className={`weygo-apple-detail absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#0B0B0B]/95 px-7 py-7 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`weygo-apple-detail absolute inset-0 z-10 flex flex-col items-center justify-center px-7 py-7 ${
                     isLocked
-                      ? "pointer-events-auto scale-100 opacity-100"
-                      : "pointer-events-none scale-[0.99] opacity-100"
+                      ? "pointer-events-auto opacity-100"
+                      : "pointer-events-none opacity-100"
                   }`}
                 >
                   <span className="text-[10px] uppercase tracking-[0.24em] text-[#D8FF2A]/85">
