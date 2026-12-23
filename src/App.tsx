@@ -650,7 +650,7 @@ export default function App() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURE_CARDS.map((card) => (
             <div
               key={card.title}
@@ -660,28 +660,28 @@ export default function App() {
               }}
               onMouseEnter={() => startDwell(card)}
               onMouseLeave={cancelDwell}
-              className="group relative flex min-h-[240px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] px-7 py-8 transition-colors duration-300 hover:border-white/30 lg:min-h-[280px] lg:items-center lg:justify-center lg:text-center"
+              className="group relative flex min-h-[188px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] px-6 py-6 transition-colors duration-300 hover:border-white/30 lg:min-h-[212px] lg:items-center lg:justify-center lg:text-center"
             >
               <div className="flex w-full flex-col lg:items-center">
-                <span className="inline-flex rounded-full border border-[#D8FF2A]/35 bg-[#D8FF2A]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D8FF2A] transition-colors duration-300 group-hover:border-[#D8FF2A]/70 group-hover:bg-[#D8FF2A]/15">
+                <span className="inline-flex rounded-full border border-[#D8FF2A]/35 bg-[#D8FF2A]/10 px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#D8FF2A] transition-colors duration-300 group-hover:border-[#D8FF2A]/70 group-hover:bg-[#D8FF2A]/15">
                   {card.pill}
                 </span>
 
-                <h3 className="mt-3 font-brand text-[22px] font-semibold tracking-[-0.02em] text-white transition-colors duration-300 group-hover:text-[#D8FF2A] lg:text-[24px]">
+                <h3 className="mt-2.5 font-brand text-[19px] font-semibold tracking-[-0.02em] text-white transition-colors duration-300 group-hover:text-[#D8FF2A] lg:text-[21px]">
                   {card.title}
                 </h3>
 
-                <p className="mt-3 max-w-[30ch] text-[13px] leading-relaxed text-white/65 transition-all duration-300 lg:max-h-0 lg:overflow-hidden lg:opacity-0 lg:group-hover:max-h-40 lg:group-hover:opacity-100">
+                <p className="mt-2.5 max-w-[30ch] text-[12.5px] leading-relaxed text-white/65 transition-all duration-300 lg:max-h-0 lg:overflow-hidden lg:opacity-0 lg:group-hover:max-h-36 lg:group-hover:opacity-100">
                   {card.body}
                 </p>
 
-                <span className="mt-3.5 inline-flex rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[10px] font-medium tracking-[0.12em] text-white/60 transition-all duration-300 lg:opacity-0 lg:group-hover:opacity-100">
+                <span className="mt-3 inline-flex rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[9.5px] font-medium tracking-[0.12em] text-white/60 transition-all duration-300 lg:opacity-0 lg:group-hover:opacity-100">
                   {card.meta}
                 </span>
               </div>
 
               {/* Mobile & iPad: tap-friendly See more */}
-              <div className="mt-6 flex items-center justify-between lg:hidden">
+              <div className="mt-5 flex items-center justify-between lg:hidden">
                 <button
                   type="button"
                   onClick={(e) => {
