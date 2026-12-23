@@ -1,4 +1,4 @@
-﻿export default function RefundPolicyPage() {
+export default function RefundPolicyPage() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-16 text-zinc-200">
       <p className="text-xs font-semibold uppercase tracking-widest text-[#D8FF2A]">Legal</p>
@@ -38,7 +38,7 @@
           <h2 className="text-lg font-bold text-white">4. Billing Support</h2>
           <p className="mt-2">
             To request a refund or report a billing issue, email{" "}
-            <strong className="text-white">support@goweygo.in</strong> with your registered phone
+            <strong className="text-white">support@goweygo.com</strong> with your registered phone
             number/email and payment reference ID.
           </p>
         </section>

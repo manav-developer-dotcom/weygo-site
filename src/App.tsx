@@ -1121,7 +1121,7 @@ export default function App() {
         </div>
         <div className="mx-auto max-w-6xl px-6 pb-8">
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-zinc-200">
-            <p>© 2026 weygo · Built for shared commutes · support@goweygo.in</p>
+            <p>© 2026 weygo · Built for shared commutes · support@goweygo.com</p>
             <div className="flex flex-wrap gap-5">
               <a href="/privacy" onClick={(e) => { e.preventDefault(); window.history.pushState({}, "", "/privacy"); setRoutePath("/privacy"); window.scrollTo(0, 0); }} className="hover:text-[#D8FF2A]">Privacy Policy</a>
               <a href="/terms" onClick={(e) => { e.preventDefault(); window.history.pushState({}, "", "/terms"); setRoutePath("/terms"); window.scrollTo(0, 0); }} className="hover:text-[#D8FF2A]">Terms &amp; Conditions</a>
