@@ -100,3 +100,106 @@
     animation: none;
   }
 }
+
+/* iOS Safari: prevent paused video play-button overlay & input focus zoom */
+video::-webkit-media-controls,
+video::-webkit-media-controls-enclosure,
+video::-webkit-media-controls-panel,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+@media (max-width: 767px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* Cross-device guards: iOS Safari, Android Chrome, Smart TVs, Yahoo/in-app webviews */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+a,
+[role="button"],
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+@media (max-width: 767px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+video::-webkit-media-controls,
+video::-webkit-media-controls-enclosure,
+video::-webkit-media-controls-panel,
+video::-webkit-media-controls-overlay-play-button,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-play-button {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  -webkit-appearance: none;
+}
+
+/* === WEYGO Checkpoint 2 UI/UX Polish === */
+@keyframes weygoPulseConfirm {
+  0%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(216, 255, 42, 0.55); }
+  50%  { transform: scale(0.97); box-shadow: 0 0 0 8px rgba(216, 255, 42, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(216, 255, 42, 0); }
+}
+
+@keyframes weygoMaskReveal {
+  0%   { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(14px); }
+  100% { opacity: 1; clip-path: inset(0 0 0% 0); transform: translateY(0); }
+}
+
+/* Tactile feedback on primary buttons & links */
+a[class*="bg-[#D8FF2A]"],
+button[class*="bg-[#D8FF2A]"] {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              filter 160ms ease;
+}
+
+a[class*="bg-[#D8FF2A]"]:hover,
+button[class*="bg-[#D8FF2A]"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -6px rgba(216, 255, 42, 0.45);
+}
+
+a[class*="bg-[#D8FF2A]"]:active,
+button[class*="bg-[#D8FF2A]"]:active {
+  animation: weygoPulseConfirm 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smooth mask reveal on page headlines */
+main h1,
+section h1 {
+  animation: weygoMaskReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a[class*="bg-[#D8FF2A]"],
+  button[class*="bg-[#D8FF2A]"],
+  main h1,
+  section h1 {
+    animation: none !important;
+    transition: none !important;
+  }
+}
