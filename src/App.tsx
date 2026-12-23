@@ -439,7 +439,7 @@ export default function App() {
             transformStyle: "preserve-3d",
           }}
         >
-          <h1 className="font-brand select-none  font-extrabold  pt-3 pb-4 overflow-visible pb-2 overflow-visible pb-2 overflow-visible tracking-[-0.055em] font-brand select-none overflow-visible pt-3 pb-4 tracking-[-0.055em] whitespace-nowrap"><span className="inline-block pr-[0.01em] -mr-[0.03em] pt-[0.06em] pb-[0.14em] text-white" style={{ fontSize: "clamp(58px, 15.5vw, 196px)", lineHeight: 0.98 }}>wey</span><span className="relative inline-block -ml-[0.02em] pr-[0.08em] pt-[0.06em] pb-[0.14em] bg-gradient-to-b from-[#FFFFFF] via-[#E4FF66] to-[#8BC000] bg-clip-text text-transparent drop-shadow-[0_0_36px_rgba(216,255,42,0.65)]" style={{ fontSize: "clamp(58px, 15.5vw, 196px)", lineHeight: 0.98 }}>go</span></h1>
+          <h1 className="font-brand select-none font-extrabold pt-3 pb-4 overflow-visible pb-2 overflow-visible pb-2 overflow-visible tracking-[-0.055em] font-brand select-none overflow-visible pt-3 pb-4 tracking-[-0.055em] whitespace-nowrap weygo-hero-title max-w-full leading-[0.98] tracking-[-0.04em] text-[clamp(3.25rem,11vw,8.5rem)]"><span className="inline-block pr-[0.01em] -mr-[0.03em] pt-[0.06em] pb-[0.14em] text-white" style={{ fontSize: "clamp(58px, 15.5vw, 196px)", lineHeight: 0.98 }}>wey</span><span className="relative inline-block -ml-[0.02em] pr-[0.08em] pt-[0.06em] pb-[0.14em] bg-gradient-to-b from-[#FFFFFF] via-[#E4FF66] to-[#8BC000] bg-clip-text text-transparent drop-shadow-[0_0_36px_rgba(216,255,42,0.65)]" style={{ fontSize: "clamp(58px, 15.5vw, 196px)", lineHeight: 0.98 }}>go</span></h1>
         </div>
 
         <p className="mt-6 text-[11px] font-semibold tracking-[0.28em] text-white/55 sm:text-[12px]">

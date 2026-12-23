@@ -157,12 +157,7 @@ video::-webkit-media-controls-play-button {
   -webkit-appearance: none;
 }
 
-/* === WEYGO Checkpoint 2 UI/UX Polish === */
-@keyframes weygoPulseConfirm {
-  0%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(216, 255, 42, 0.55); }
-  50%  { transform: scale(0.97); box-shadow: 0 0 0 8px rgba(216, 255, 42, 0); }
-  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(216, 255, 42, 0); }
-}
+
 
 @keyframes weygoMaskReveal {
   0%   { opacity: 0; transform: translateY(14px); }
@@ -201,5 +196,22 @@ section h1 {
   section h1 {
     animation: none !important;
     transition: none !important;
+  }
+}
+/* === WEYGO Hero Lazy Entrance === */
+@keyframes weygoHeroGlide {
+  0%   { opacity: 0; transform: translate3d(0, 18px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.weygo-hero-title {
+  animation: weygoHeroGlide 1150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weygo-hero-title {
+    animation: none !important;
+    will-change: auto;
   }
 }
