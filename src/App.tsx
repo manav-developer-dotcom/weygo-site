@@ -650,7 +650,7 @@ export default function App() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="weygo-leaf-grid mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURE_CARDS.map((card) => (
             <div
               key={card.title}
@@ -658,19 +658,11 @@ export default function App() {
                 cancelDwell();
                 setSelectedFeature(card);
               }}
-              className="group relative flex min-h-[210px] cursor-pointer flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0A0A0A] px-7 py-7 text-center transition-colors duration-300 hover:border-white/30 lg:min-h-[236px]"
+              className="weygo-leaf-card group relative flex min-h-[210px] cursor-pointer flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0A0A0A] px-7 py-7 text-center hover:border-white/25 hover:bg-[#0E0E0E] lg:min-h-[236px]"
             >
-              {/* Subtle editorial corner ticks that anchor the frame */}
-              <span aria-hidden="true" className="pointer-events-none absolute top-4 left-4 h-2.5 w-2.5 border-t border-l border-white/20 transition-colors duration-300 group-hover:border-[#D8FF2A]/60" />
-              <span aria-hidden="true" className="pointer-events-none absolute top-4 right-4 h-2.5 w-2.5 border-t border-r border-white/20 transition-colors duration-300 group-hover:border-[#D8FF2A]/60" />
-              <span aria-hidden="true" className="pointer-events-none absolute bottom-4 left-4 h-2.5 w-2.5 border-b border-l border-white/20 transition-colors duration-300 group-hover:border-[#D8FF2A]/60" />
-              <span aria-hidden="true" className="pointer-events-none absolute bottom-4 right-4 h-2.5 w-2.5 border-b border-r border-white/20 transition-colors duration-300 group-hover:border-[#D8FF2A]/60" />
-
-              <h3 className="font-brand text-[21px] font-medium uppercase tracking-[0.14em] text-white transition-colors duration-300 group-hover:text-white lg:text-[23px]">
+              <h3 className="font-brand text-[21px] font-medium uppercase tracking-[0.14em] text-white transition-transform duration-500 ease-out group-hover:-translate-y-0.5 lg:text-[23px]">
                 {card.title}
               </h3>
-
-              <span aria-hidden="true" className="mt-3 h-px w-8 bg-white/20 transition-all duration-300 group-hover:w-14 group-hover:bg-[#D8FF2A]/65" />
 
               <button
                 type="button"
@@ -683,7 +675,7 @@ export default function App() {
                 onMouseLeave={cancelDwell}
                 onFocus={() => startDwell(card)}
                 onBlur={cancelDwell}
-                className="peer relative mt-3.5 inline-flex cursor-pointer items-center overflow-hidden rounded-full border border-white/30 bg-white/[0.10] px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white/95 backdrop-blur-md transition-all duration-300 hover:border-[#D8FF2A]/70 hover:bg-white/[0.18] hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8FF2A]"
+                className="peer relative mt-4 inline-flex cursor-pointer items-center overflow-hidden rounded-full border border-white/30 bg-white/[0.10] px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white/95 backdrop-blur-md transition-all duration-300 hover:border-[#D8FF2A]/70 hover:bg-white/[0.18] hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8FF2A]"
               >
                 <span className="relative z-10">See more</span>
                 <span
@@ -692,8 +684,7 @@ export default function App() {
                 />
               </button>
 
-              {/* Reveals smoothly on card hover without auto-opening */}
-              <div className="max-h-0 w-full overflow-hidden opacity-0 transition-all duration-300 ease-out group-hover:mt-4 group-hover:max-h-40 group-hover:opacity-100">
+              <div className="max-h-0 w-full overflow-hidden opacity-0 transition-all duration-500 ease-out group-hover:mt-4 group-hover:max-h-40 group-hover:opacity-100">
                 <p className="mx-auto max-w-[32ch] text-[12.5px] font-light leading-relaxed tracking-[0.02em] text-white/70">
                   {card.body}
                 </p>
