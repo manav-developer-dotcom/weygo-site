@@ -275,7 +275,7 @@ export default function App() {
               <a href="/split-ride" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">Split Ride</a>
               <a href="/offer-seat" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">Offer Seat</a>
               <a href="/how-it-works" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">How it works</a>
-              <a href="/earn-fuel" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">Earn Fuel</a>
+              <a href="/earn-fuel" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">Split Fuel</a>
               <a href="/safety" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">Safety</a>
               <a href="/faq" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">FAQ</a>
             </div>
@@ -315,7 +315,7 @@ export default function App() {
               How it works
             </a>
             <a href="#offer-seat" className="transition hover:text-[#D8FF2A]">
-              Earn Fuel
+              Split Fuel
             </a>
             <a href="/safety" className="transition hover:text-[#D8FF2A]">
               Safety
@@ -372,7 +372,7 @@ export default function App() {
                 { label: "Split Ride", href: "#split-ride" },
                 { label: "Offer Seat", href: "#offer-seat" },
                 { label: "How it works", href: "/how-it-works" },
-                { label: "Earn Fuel", href: "/earn-fuel" },
+                { label: "Split Fuel", href: "/earn-fuel" },
                 { label: "Safety", href: "/safety" },
                 { label: "FAQ", href: "/faq" },
               ].map((item) => (
@@ -1014,7 +1014,7 @@ export default function App() {
                 </li>
                 <li>
                   <a href="#offer-seat" className="hover:text-[#D8FF2A]">
-                    Earn Fuel
+                    Split Fuel
                   </a>
                 </li>
                 <li>

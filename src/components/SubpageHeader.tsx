@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 
 const PWA_URL = "https://weygo-pu.netlify.app";
 
@@ -7,7 +7,7 @@ const NAV_LINKS = [
   { label: "Split Ride", href: "/split-ride", match: "/split-ride" },
   { label: "Offer Seat", href: "/offer-seat", match: "/offer-seat" },
   { label: "How it works", href: "/how-it-works", match: "/how-it-works" },
-  { label: "Earn Fuel", href: "/earn-fuel", match: "/earn-fuel" },
+  { label: "Split Fuel", href: "/earn-fuel", match: "/earn-fuel" },
   { label: "Safety", href: "/safety", match: "/safety" },
   { label: "FAQ", href: "/faq", match: "/faq" },
 ];
