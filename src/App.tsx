@@ -156,7 +156,7 @@ export default function App() {
       dwellTimerRef.current = window.setTimeout(() => {
         setSelectedFeature(card);
         dwellTimerRef.current = null;
-      }, 1250);
+      }, 1150);
     }
   };
   const cancelDwell = () => {
@@ -658,50 +658,31 @@ export default function App() {
                 cancelDwell();
                 setSelectedFeature(card);
               }}
-              onMouseEnter={() => startDwell(card)}
-              onMouseLeave={cancelDwell}
-              className="group relative flex min-h-[188px] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] px-6 py-6 transition-colors duration-300 hover:border-white/30 lg:min-h-[212px] lg:items-center lg:justify-center lg:text-center"
+              className="group relative flex min-h-[188px] cursor-pointer flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0A0A0A] px-6 py-6 text-center transition-colors duration-300 hover:border-white/25 lg:min-h-[212px]"
             >
-              <div className="flex w-full flex-col lg:items-center">
-                <span className="inline-flex rounded-full border border-[#D8FF2A]/35 bg-[#D8FF2A]/10 px-2.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[#D8FF2A] transition-colors duration-300 group-hover:border-[#D8FF2A]/70 group-hover:bg-[#D8FF2A]/15">
-                  {card.pill}
-                </span>
+              <h3 className="font-brand text-[20px] font-semibold tracking-[-0.02em] text-white transition-colors duration-300 group-hover:text-white/95 lg:text-[22px]">
+                {card.title}
+              </h3>
 
-                <h3 className="mt-2.5 font-brand text-[19px] font-semibold tracking-[-0.02em] text-white transition-colors duration-300 group-hover:text-[#D8FF2A] lg:text-[21px]">
-                  {card.title}
-                </h3>
-
-                <p className="mt-2.5 max-w-[30ch] text-[12.5px] leading-relaxed text-white/65 transition-all duration-300 lg:max-h-0 lg:overflow-hidden lg:opacity-0 lg:group-hover:max-h-36 lg:group-hover:opacity-100">
-                  {card.body}
-                </p>
-
-                <span className="mt-3 inline-flex rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[9.5px] font-medium tracking-[0.12em] text-white/60 transition-all duration-300 lg:opacity-0 lg:group-hover:opacity-100">
-                  {card.meta}
-                </span>
-              </div>
-
-              {/* Mobile & iPad: tap-friendly See more */}
-              <div className="mt-5 flex items-center justify-between lg:hidden">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSelectedFeature(card);
-                  }}
-                  className="cursor-pointer rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#D8FF2A] hover:text-black"
-                >
-                  See more
-                </button>
-                <span className="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 text-[10px] text-white/55">
-                  {card.meta}
-                </span>
-              </div>
-
-              {/* Desktop 1.25s dwell progress line */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 left-0 hidden h-[2px] w-0 bg-[#D8FF2A] transition-[width] ease-linear lg:block lg:group-hover:w-full lg:group-hover:duration-[1250ms]"
-              />
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  cancelDwell();
+                  setSelectedFeature(card);
+                }}
+                onMouseEnter={() => startDwell(card)}
+                onMouseLeave={cancelDwell}
+                onFocus={() => startDwell(card)}
+                onBlur={cancelDwell}
+                className="peer relative mt-4 inline-flex cursor-pointer items-center overflow-hidden rounded-full border border-white/25 bg-white/[0.08] px-4 py-1.5 text-[11px] font-medium tracking-[0.14em] text-white/90 backdrop-blur-md transition-all duration-300 hover:border-white/50 hover:bg-white/[0.16] hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8FF2A]"
+              >
+                <span className="relative z-10">Unfold</span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 hidden w-0 bg-[#D8FF2A]/25 transition-[width] ease-linear lg:block lg:peer-hover:w-full lg:peer-hover:duration-[1150ms]"
+                />
+              </button>
             </div>
           ))}
         </div>
