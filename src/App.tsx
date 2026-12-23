@@ -366,33 +366,36 @@ export default function App() {
         {/* Mobile Glassy Dropdown Menu */}
         {mobileMenuOpen && (
           <div className="mt-2.5 overflow-hidden rounded-3xl border border-white/15 bg-[#0E0E0E]/95 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.85)] backdrop-blur-xl xl:hidden">
-            <div className="flex flex-col gap-1">
+            {mobileMenuOpen && (
+          <div className="mx-auto mt-2.5 w-full max-w-md rounded-2xl border border-white/12 bg-[#090909]/95 px-4 py-3 backdrop-blur-xl sm:max-w-xl lg:hidden">
+            <nav aria-label="Mobile navigation" className="divide-y divide-white/10">
               {[
                 { label: "Search", href: "#search" },
-                { label: "Split Ride", href: "#split-ride" },
-                { label: "Offer Seat", href: "#offer-seat" },
-                { label: "How it works", href: "/how-it-works" },
-                { label: "Split Fuel", href: "/earn-fuel" },
-                { label: "Safety", href: "/safety" },
-                { label: "FAQ", href: "/faq" },
+                { label: "Split Ride", href: "#rides" },
+                { label: "How it works", href: "#how-it-works" },
+                { label: "Safety", href: "#safety" },
               ].map((item) => (
                 <a
-                  key={item.label}
+                  key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl px-3.5 py-2.5 text-[14px] font-medium text-white/85 transition hover:bg-white/10 hover:text-[#D8FF2A]"
+                  className="flex items-center justify-between py-2.5 text-[13px] font-normal tracking-[0.04em] text-white/90 transition-colors hover:text-[#D8FF2A]"
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  <span className="text-white/35">→</span>
                 </a>
               ))}
-              <a target="_blank" rel="noopener noreferrer"
-                href="https://weygo-pu.netlify.app"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-2 inline-flex items-center justify-center rounded-full border border-[#D8FF2A]/45 bg-[#D8FF2A]/10 px-4 py-2.5 text-[13px] font-bold text-[#D8FF2A] transition hover:bg-[#D8FF2A] hover:text-black"
-              >
-                Download Android APK
-              </a>
-            </div>
+            </nav>
+
+            <a
+              href="#android-apk"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-3 flex w-full items-center justify-center rounded-full border border-[#D8FF2A]/45 bg-[#D8FF2A]/10 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#D8FF2A] transition-colors hover:bg-[#D8FF2A]/20"
+            >
+              Android APK
+            </a>
+          </div>
+        )}
           </div>
         )}
       </header>
