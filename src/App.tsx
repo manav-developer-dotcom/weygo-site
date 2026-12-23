@@ -149,6 +149,9 @@ export default function App() {
     "Safety & Rider Verification"
   );
   const [routePath, setRoutePath] = useState(() => window.location.pathname);
+  const [lockedCards, setLockedCards] = useState<Record<string, boolean>>({});
+  const toggleLockCard = (title: string) =>
+    setLockedCards((prev) => ({ ...prev, [title]: !prev[title] }));
   const dwellTimerRef = useRef<number | null>(null);
   const startDwell = (card: (typeof FEATURE_CARDS)[number]) => {
     if (window.matchMedia("(min-width: 1024px)").matches) {
@@ -651,60 +654,95 @@ export default function App() {
         </div>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURE_CARDS.map((card) => (
-            <div
-              key={card.title}
-              onClick={() => {
-                cancelDwell();
-                setSelectedFeature(card);
-              }}
-              className="group relative flex min-h-[210px] cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] px-7 py-7 text-center transition-colors duration-500 hover:border-white/25 hover:bg-[#0C0C0C] lg:min-h-[236px]"
-            >
-              {/* Resting cover: dissolves out in place on hover */}
-              <div className="weygo-dissolve-cover flex flex-col items-center justify-center group-hover:pointer-events-none group-hover:opacity-0 group-hover:blur-[3px]">
-                <h3 className="font-brand text-[21px] font-medium uppercase tracking-[0.14em] text-white lg:text-[23px]">
-                  {card.title}
-                </h3>
-
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    cancelDwell();
-                    setSelectedFeature(card);
-                  }}
-                  onMouseEnter={() => startDwell(card)}
-                  onMouseLeave={cancelDwell}
-                  onFocus={() => startDwell(card)}
-                  onBlur={cancelDwell}
-                  className="peer relative mt-4 inline-flex cursor-pointer items-center overflow-hidden rounded-full border border-white/30 bg-white/[0.10] px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white/95 backdrop-blur-md transition-all duration-300 hover:border-[#D8FF2A]/70 hover:bg-white/[0.18] hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8FF2A]"
+          {FEATURE_CARDS.map((card) => {
+            const isLocked = Boolean(lockedCards[card.title]);
+            return (
+              <div
+                key={card.title}
+                data-locked={isLocked ? "true" : "false"}
+                onMouseMove={(e) => {
+                  if (isLocked) return;
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const x = e.clientX - rect.left;
+                  const y = e.clientY - rect.top;
+                  e.currentTarget.style.setProperty("--lx", `${x}px`);
+                  e.currentTarget.style.setProperty("--ly", `${y}px`);
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.setProperty("--lr", "0px");
+                }}
+                className="weygo-lens-card group relative flex min-h-[210px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0A0A0A] px-7 py-7 text-center transition-colors duration-300 hover:border-white/25 lg:min-h-[236px]"
+              >
+                {/* Resting cover */}
+                <div
+                  className={`flex flex-col items-center justify-center transition-opacity duration-300 ${
+                    isLocked ? "pointer-events-none opacity-0" : "opacity-100"
+                  }`}
                 >
-                  <span className="relative z-10">See more</span>
+                  <h3 className="font-brand text-[21px] font-medium uppercase tracking-[0.14em] text-white lg:text-[23px]">
+                    {card.title}
+                  </h3>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      cancelDwell();
+                      toggleLockCard(card.title);
+                    }}
+                    className="mt-4 inline-flex cursor-pointer items-center rounded-full border border-white/30 bg-white/[0.10] px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white/95 backdrop-blur-md transition-all duration-300 hover:border-[#D8FF2A]/70 hover:bg-white/[0.18] hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D8FF2A]"
+                  >
+                    See more
+                  </button>
+                </div>
+
+                {/* Cursor-tracked magnifier lens ring (desktop only, hidden when locked) */}
+                {!isLocked && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 hidden w-0 bg-[#D8FF2A]/30 transition-[width] ease-linear lg:block lg:peer-hover:w-full lg:peer-hover:duration-[1150ms]"
+                    className="weygo-lens-ring pointer-events-none absolute z-20 hidden h-[256px] w-[256px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D8FF2A]/35 bg-[#D8FF2A]/[0.03] lg:block"
+                    style={{ left: "var(--lx)", top: "var(--ly)" }}
                   />
-                </button>
-              </div>
+                )}
 
-              {/* Internal detail: dissolves in over the exact same frame */}
-              <div className="weygo-dissolve-detail pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-7 py-7 opacity-0 blur-[3px] group-hover:opacity-100 group-hover:blur-0">
-                <span className="text-[10px] uppercase tracking-[0.24em] text-[#D8FF2A]/85">
-                  {card.pill}
-                </span>
-                <h3 className="mt-2 font-brand text-[18px] font-medium uppercase tracking-[0.14em] text-white lg:text-[19px]">
-                  {card.title}
-                </h3>
-                <span className="my-3 h-px w-10 bg-white/20" />
-                <p className="max-w-[34ch] text-[12.5px] font-light leading-relaxed tracking-[0.02em] text-white/75">
-                  {card.body}
-                </p>
-                <span className="mt-3 text-[10px] uppercase tracking-[0.22em] text-white/45">
-                  {card.meta}
-                </span>
+                {/* Internal view: masked by cursor lens on hover, or fully visible when locked */}
+                <div
+                  className={`weygo-lens-detail absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#0D0D0D] px-7 py-7 ${
+                    isLocked
+                      ? "pointer-events-auto opacity-100"
+                      : "pointer-events-none opacity-100"
+                  }`}
+                >
+                  <span className="text-[10px] uppercase tracking-[0.24em] text-[#D8FF2A]/85">
+                    {card.pill}
+                  </span>
+                  <h3 className="mt-2 font-brand text-[17px] font-medium uppercase tracking-[0.14em] text-white lg:text-[18px]">
+                    {card.title}
+                  </h3>
+                  <span className="my-2.5 h-px w-10 bg-white/20" />
+                  <p className="max-w-[34ch] text-[12.5px] font-light leading-relaxed tracking-[0.02em] text-white/75">
+                    {card.body}
+                  </p>
+                  <span className="mt-2.5 text-[10px] uppercase tracking-[0.22em] text-white/45">
+                    {card.meta}
+                  </span>
+
+                  {isLocked && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleLockCard(card.title);
+                      }}
+                      className="mt-4 inline-flex cursor-pointer items-center rounded-full border border-white/25 bg-white/[0.08] px-3.5 py-1 text-[9.5px] font-medium uppercase tracking-[0.2em] text-white/80 transition hover:border-white/50 hover:text-white"
+                    >
+                      Close
+                    </button>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 

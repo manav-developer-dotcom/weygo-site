@@ -217,16 +217,44 @@ section h1 {
 }
 @media (prefers-reduced-motion: reduce) {
 }
-/* === WEYGO Editorial Dissolve Cards === */
-.weygo-dissolve-cover,
-.weygo-dissolve-detail {
-  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 520ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, filter;
-}
+
 @media (prefers-reduced-motion: reduce) {
   .weygo-dissolve-cover,
-  .weygo-dissolve-detail {
+}
+/* === WEYGO Lens Spotlight & In-Card Reveal === */
+.weygo-lens-card {
+  --lx: 50%;
+  --ly: 50%;
+  --lr: 0px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .weygo-lens-card:hover:not([data-locked="true"]) {
+    --lr: 128px;
+  }
+}
+.weygo-lens-detail {
+  -webkit-mask-image: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 0%, rgba(0,0,0,0.85) 68%, transparent 100%);
+  mask-image: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 0%, rgba(0,0,0,0.85) 68%, transparent 100%);
+  transition: opacity 280ms ease;
+}
+.weygo-lens-card[data-locked="true"] .weygo-lens-detail {
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+.weygo-lens-ring {
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .weygo-lens-card:hover:not([data-locked="true"]) .weygo-lens-ring {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weygo-lens-detail,
+  .weygo-lens-ring {
     transition: none !important;
-    filter: none !important;
   }
 }
