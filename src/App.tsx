@@ -1129,12 +1129,12 @@ export default function App() {
                   </a>
                 </li>
                 <li>
-                  <a href="#safety" className="hover:text-[#D8FF2A]">
+                  <a href="/terms" className="hover:text-[#D8FF2A]">
                     Terms &amp; Conditions
                   </a>
                 </li>
                 <li>
-                  <a href="#safety" className="hover:text-[#D8FF2A]">
+                  <a href="/privacy" className="hover:text-[#D8FF2A]">
                     Privacy Policy
                   </a>
                 </li>
