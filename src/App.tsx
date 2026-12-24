@@ -1120,22 +1120,9 @@ export default function App() {
                   </a>
                 </li>
                 <li>
-                  <a href="/terms" className="hover:text-[#D8FF2A]">
-                    Terms &amp; Conditions
-                  </a>
-                </li>
-                <li>
-                  <a href="/privacy" className="hover:text-[#D8FF2A]">
-                    Privacy Policy
-                  </a>
-                </li>
-                <li>
                   <a href="#safety" className="hover:text-[#D8FF2A]">
                     Community Guidelines
                   </a>
-                </li>
-                <li>
-                  <a href="/refunds" className="transition-colors hover:text-white">Refund &amp; Cancellation</a>
                 </li>
               </ul>
             </div>
