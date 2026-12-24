@@ -413,8 +413,6 @@ export default function App() {
             </div>
           </div>
         )}
-          </div>
-        )}
       </header>
 
       {/* Section 1: 3D Reactive Hero Wordmark + Search */}
