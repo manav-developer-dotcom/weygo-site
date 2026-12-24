@@ -138,6 +138,20 @@ export default function App() {
   const [drop, setDrop] = useState("Presidency University, Rajan Kunte");
   const [loadingQuote, setLoadingQuote] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileMenuOpen]);
   const [selectedFeature, setSelectedFeature] = useState<any | null>(null);
   const [quote, setQuote] = useState<{
     bike: CostShareBreakdown;
@@ -296,7 +310,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#000000] text-white selection:bg-[#D8FF2A] selection:text-black">
       {/* Floating Pill Navbar */}
-      <header className="sticky top-4 z-50 mx-auto max-w-[1160px] px-4">
+      <header className="sticky top-4 z-[60] mx-auto max-w-[1160px] px-4">
         <nav className="flex items-center justify-between rounded-full border border-white/20 bg-white/[0.04] px-5 py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-[6px]">
           <a href="/" className="shrink-0">
             <WeygoLogo size="sm" />
@@ -366,50 +380,77 @@ export default function App() {
 
         {/* Mobile Glassy Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="mx-auto mt-3 w-full max-w-md bg-[#050505]/95 px-6 py-5 backdrop-blur-xl sm:max-w-xl xl:hidden">
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-4">
+          <div
+            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#050505]/75 px-7 pb-10 pt-24 backdrop-blur-2xl xl:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation menu"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <nav
+              aria-label="Mobile navigation"
+              className="flex flex-col gap-5"
+              onClick={(e) => e.stopPropagation()}
+            >
               {[
                 { label: "Search", href: "#search" },
                 { label: "Split Ride", href: "#split-ride" },
                 { label: "How it works", href: "#how-it-works" },
                 { label: "Safety", href: "#safety" },
-              ].map((item) => (
+              ].map((item, idx) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-[15px] font-normal tracking-[0.02em] text-white/85 transition-colors hover:text-[#D8FF2A]"
+                  className="group flex items-baseline justify-between font-brand text-[32px] font-bold leading-[1.12] tracking-[-0.03em] text-white/90 transition-colors hover:text-[#D8FF2A] sm:text-[38px]"
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  <span className="font-sans text-[12px] font-normal tracking-[0.18em] text-white/35 transition-colors group-hover:text-[#D8FF2A]">
+                    0{idx + 1}
+                  </span>
                 </a>
               ))}
             </nav>
-            <div className="mt-6 flex items-center gap-6">
-              <a
-                href="https://weygo-pu.netlify.app/login"
-                target="_blank"
-                rel="noopener noreferrer"
+
+            <div
+              className="flex flex-col gap-6"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex flex-wrap items-center gap-6">
+                <a
+                  href="https://weygo-pu.netlify.app/login"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-[14px] font-medium text-white/80 transition-colors hover:text-[#D8FF2A]"
+                >
+                  Log in
+                </a>
+                <a
+                  href="https://weygo-pu.netlify.app/signup"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-full bg-[#D8FF2A] px-5 py-2 text-[14px] font-bold text-black transition-colors hover:bg-[#e5ff66]"
+                >
+                  Sign up
+                </a>
+                <a
+                  href="#android-apk"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="ml-auto text-[12px] font-medium uppercase tracking-[0.16em] text-[#D8FF2A] transition-opacity hover:opacity-80"
+                >
+                  Android APK
+                </a>
+              </div>
+
+              <button
+                type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-[13px] font-medium text-white/80 transition-colors hover:text-[#D8FF2A]"
+                className="self-start text-[12px] uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white"
               >
-                Log in
-              </a>
-              <a
-                href="https://weygo-pu.netlify.app/signup"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-full bg-[#D8FF2A] px-4 py-1.5 text-[13px] font-bold text-black transition-colors hover:bg-[#e5ff66]"
-              >
-                Sign up
-              </a>
-              <a
-                href="#android-apk"
-                onClick={() => setMobileMenuOpen(false)}
-                className="ml-auto text-[12px] font-medium uppercase tracking-[0.14em] text-[#D8FF2A] transition-opacity hover:opacity-80"
-              >
-                Android APK
-              </a>
+                Close menu
+              </button>
             </div>
           </div>
         )}
