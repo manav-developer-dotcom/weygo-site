@@ -168,7 +168,7 @@ export default function App() {
       const vh = window.innerHeight || 800;
       const raw = (vh - rect.top) / (vh * 0.85);
       const clamped = Math.max(0, Math.min(1, raw));
-      const maxScale = window.innerWidth < 640 ? 0.96 : 1.16; setFooterScale(Math.min(maxScale, 0.72 + clamped * 0.32)); // smoothly grows from 0.82 -> 1.18
+      const maxScale = window.innerWidth < 640 ? 1.24 : window.innerWidth < 1024 ? 1.12 : 1.16; setFooterScale(Math.min(maxScale, 0.72 + clamped * 0.32)); // smoothly grows from 0.82 -> 1.18
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -416,7 +416,7 @@ export default function App() {
             muted
             playsInline
             preload="auto"
-            className="h-full w-full object-cover object-center opacity-45 motion-reduce:hidden"
+            className="h-full w-full object-cover object-center opacity-45 motion-reduce:hidden pointer-events-none"
            disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback">
             <source src="/hero-bg.mp4" type="video/mp4" />
           </video>
@@ -1148,11 +1148,11 @@ export default function App() {
           </div>
 
           {/* Centered Scroll-Reactive Monumental Footer Wordmark */}
-          <div className="relative z-20 mx-auto flex max-w-[1160px] flex-col gap-3 px-6 pt-10 pb-6 text-[12px] text-white/75 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative z-20 mx-auto flex max-w-[1160px] flex-col items-center gap-3 px-6 pt-8 pb-4 text-center text-[12px] text-white/75 md:flex-row md:items-center md:justify-between md:pt-10 md:pb-6 md:text-left">
             <p className="leading-relaxed">
               © 2026 weygo · All rights reserved · support@goweygo.com
             </p>
-            <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-white/85">
+            <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-white/85 md:justify-end md:gap-x-6">
               <a href="/privacy" className="transition-colors hover:text-[#D8FF2A]">Privacy Policy</a>
               <a href="/terms" className="transition-colors hover:text-[#D8FF2A]">Terms &amp; Conditions</a>
               <a href="/refunds" className="transition-colors hover:text-[#D8FF2A]">Refund &amp; Cancellation</a>
