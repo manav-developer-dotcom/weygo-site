@@ -168,7 +168,7 @@ export default function App() {
       const vh = window.innerHeight || 800;
       const raw = (vh - rect.top) / (vh * 0.85);
       const clamped = Math.max(0, Math.min(1, raw));
-      const maxScale = window.innerWidth < 640 ? 1.24 : window.innerWidth < 1024 ? 1.12 : 1.16; setFooterScale(Math.min(maxScale, 0.72 + clamped * 0.32)); // smoothly grows from 0.82 -> 1.18
+      const maxScale = window.innerWidth < 640 ? 1.24 : window.innerWidth < 1024 ? 1.12 : 1.16; setFooterScale(Math.min(maxScale, 0.78 + clamped * 0.46)); // smoothly grows from 0.82 -> 1.18
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -1166,10 +1166,10 @@ export default function App() {
               className="flex items-end transition-transform duration-100 ease-out will-change-transform"
               style={{ transform: `scale(${footerScale})`, transformOrigin: "center bottom", maxWidth: "100%" }}
             >
-              <span className="font-brand text-[clamp(68px,17vw,96px)] sm:text-[clamp(104px,21vw,250px)] font-extrabold leading-[1.05] tracking-[-0.055em] text-white whitespace-nowrap">
+              <span className="font-brand text-[clamp(84px,21vw,124px)] sm:text-[clamp(104px,21vw,250px)] font-extrabold leading-[1.05] tracking-[-0.055em] text-white whitespace-nowrap">
                 wey
               </span>
-              <span className="font-brand text-[clamp(68px,17vw,96px)] sm:text-[clamp(104px,21vw,250px)] font-extrabold leading-[1.05] tracking-[-0.055em] text-[#D8FF2A] whitespace-nowrap">
+              <span className="font-brand text-[clamp(84px,21vw,124px)] sm:text-[clamp(104px,21vw,250px)] font-extrabold leading-[1.05] tracking-[-0.055em] text-[#D8FF2A] whitespace-nowrap">
                 go
               </span>
               <span className="relative -ml-2 sm:-ml-5 md:-ml-7 mb-[0.16em] inline-flex items-end">
