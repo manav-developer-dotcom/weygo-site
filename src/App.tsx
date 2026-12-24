@@ -156,6 +156,16 @@ export default function App() {
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
+          <div className="mx-auto flex max-w-[1160px] flex-col gap-3 px-6 pt-10 pb-2 text-[12px] text-white/65 sm:flex-row sm:items-center sm:justify-between">
+            <p className="leading-relaxed">
+              © 2026 weygo · All rights reserved · support@goweygo.com
+            </p>
+            <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-white/75">
+              <a href="/privacy" className="transition-colors hover:text-white">Privacy Policy</a>
+              <a href="/terms" className="transition-colors hover:text-white">Terms &amp; Conditions</a>
+              <a href="/refunds" className="transition-colors hover:text-white">Refund &amp; Cancellation</a>
+            </nav>
+          </div>
   const footerLogoRef = useRef<HTMLDivElement | null>(null);
   const [footerScale, setFooterScale] = useState(0.68);
 
@@ -1192,14 +1202,6 @@ export default function App() {
           </div>
         </div>
         <div className="mx-auto max-w-6xl px-6 pb-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-zinc-200">
-            <p>© 2026 weygo · Built for shared commutes · support@goweygo.com</p>
-            <div className="flex flex-wrap gap-5">
-              <a href="/privacy" onClick={(e) => { e.preventDefault(); window.history.pushState({}, "", "/privacy"); setRoutePath("/privacy"); window.scrollTo(0, 0); }} className="hover:text-[#D8FF2A]">Privacy Policy</a>
-              <a href="/terms" onClick={(e) => { e.preventDefault(); window.history.pushState({}, "", "/terms"); setRoutePath("/terms"); window.scrollTo(0, 0); }} className="hover:text-[#D8FF2A]">Terms &amp; Conditions</a>
-              <a href="/refunds" onClick={(e) => { e.preventDefault(); window.history.pushState({}, "", "/refunds"); setRoutePath("/refunds"); window.scrollTo(0, 0); }} className="hover:text-[#D8FF2A]">Refund &amp; Cancellation</a>
-            </div>
-          </div>
         </div>
       </footer>
     
