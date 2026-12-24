@@ -1148,7 +1148,7 @@ export default function App() {
           </div>
 
           {/* Centered Scroll-Reactive Monumental Footer Wordmark */}
-          <div className="relative z-20 mx-auto flex max-w-[1160px] flex-col items-center gap-3 px-6 pt-8 pb-4 text-center text-[12px] text-white/75 md:flex-row md:items-center md:justify-between md:pt-10 md:pb-6 md:text-left">
+          <div className="relative z-20 mx-auto flex max-w-[1160px] flex-col items-center gap-2.5 px-6 pt-6 pb-2 text-center text-[11.5px] tracking-[0.01em] text-white/65 md:flex-row md:items-center md:justify-between md:pt-10 md:pb-6 md:text-[12px] md:text-left">
             <p className="leading-relaxed">
               © 2026 weygo · All rights reserved · support@goweygo.com
             </p>
@@ -1159,10 +1159,10 @@ export default function App() {
             </nav>
           </div> 
           <div
-            ref={footerLogoRef}
-            className="relative z-10 flex justify-center overflow-visible pt-6 pb-16 select-none"
+            ref={footerLogoRef} className="relative z-10 flex justify-center overflow-visible pt-12 pb-6 md:pt-6 md:pb-16 select-none"
           >
-            <div
+                        <div aria-hidden="true" className="pointer-events-none absolute inset-x-8 bottom-2 -z-10 h-24 rounded-full bg-[#D8FF2A]/14 blur-3xl md:h-36 md:bg-[#D8FF2A]/10" />
+<div
               className="flex items-end transition-transform duration-100 ease-out will-change-transform"
               style={{ transform: `scale(${footerScale})`, transformOrigin: "center bottom", maxWidth: "100%" }}
             >
