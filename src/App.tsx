@@ -156,14 +156,14 @@ export default function App() {
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
-          <div className="mx-auto flex max-w-[1160px] flex-col gap-3 px-6 pt-10 pb-2 text-[12px] text-white/65 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative z-20 mx-auto flex max-w-[1160px] flex-col gap-3 px-6 pt-10 pb-6 text-[12px] text-white/75 sm:flex-row sm:items-center sm:justify-between">
             <p className="leading-relaxed">
               © 2026 weygo · All rights reserved · support@goweygo.com
             </p>
-            <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-white/75">
-              <a href="/privacy" className="transition-colors hover:text-white">Privacy Policy</a>
-              <a href="/terms" className="transition-colors hover:text-white">Terms &amp; Conditions</a>
-              <a href="/refunds" className="transition-colors hover:text-white">Refund &amp; Cancellation</a>
+            <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-white/85">
+              <a href="/privacy" className="transition-colors hover:text-[#D8FF2A]">Privacy Policy</a>
+              <a href="/terms" className="transition-colors hover:text-[#D8FF2A]">Terms &amp; Conditions</a>
+              <a href="/refunds" className="transition-colors hover:text-[#D8FF2A]">Refund &amp; Cancellation</a>
             </nav>
           </div>
   const footerLogoRef = useRef<HTMLDivElement | null>(null);
@@ -1169,7 +1169,7 @@ export default function App() {
           {/* Centered Scroll-Reactive Monumental Footer Wordmark */}
           <div
             ref={footerLogoRef}
-            className="flex justify-center overflow-visible pt-12 pb-16 select-none"
+            className="relative z-10 flex justify-center overflow-visible pt-6 pb-16 select-none"
           >
             <div
               className="flex items-end transition-transform duration-100 ease-out will-change-transform"
