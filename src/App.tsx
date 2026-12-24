@@ -281,9 +281,9 @@ export default function App() {
               <a href="/faq" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">FAQ</a>
             </div>
             <div className="mt-3 flex flex-wrap gap-2 border-t border-white/10 pt-3">
-              <a href="https://weygo-pu.netlify.app" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-white">Android APK</a>
-              <a href="https://weygo-pu.netlify.app" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-white">Log in</a>
-              <a href="https://weygo-pu.netlify.app" target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#D8FF2A] px-4 py-2 text-xs font-bold text-black">Sign up</a>
+              <a href="#android-apk" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-white">Android APK</a>
+              <a href="https://weygo-pu.netlify.app/login" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-white">Log in</a>
+              <a href="https://weygo-pu.netlify.app/signup" target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#D8FF2A] px-4 py-2 text-xs font-bold text-black">Sign up</a>
             </div>
           </div>
         </div>
@@ -334,13 +334,13 @@ export default function App() {
               Android APK
             </a>
             <a
-              href="https://weygo-pu.netlify.app"
+              href="https://weygo-pu.netlify.app/login"
               className="px-2.5 py-1.5 text-[13px] font-medium text-white/85 transition hover:text-[#D8FF2A]"
             >
               Log in
             </a>
             <a
-              href="https://weygo-pu.netlify.app"
+              href="https://weygo-pu.netlify.app/signup"
               className="rounded-full bg-[#D8FF2A] px-4 py-1.5 text-[13px] font-bold text-black transition hover:bg-[#e5ff66] hover:shadow-[0_0_20px_rgba(216,255,42,0.45)]"
             >
               Sign up
@@ -366,13 +366,11 @@ export default function App() {
 
         {/* Mobile Glassy Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="mt-2.5 overflow-hidden rounded-3xl border border-white/15 bg-[#0E0E0E]/95 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.85)] backdrop-blur-xl xl:hidden">
-            {mobileMenuOpen && (
-          <div className="mx-auto mt-2.5 w-full max-w-md rounded-2xl border border-white/12 bg-[#090909]/95 px-4 py-3 backdrop-blur-xl sm:max-w-xl lg:hidden">
-            <nav aria-label="Mobile navigation" className="divide-y divide-white/10">
+          <div className="mx-auto mt-3 w-full max-w-md bg-[#050505]/95 px-6 py-5 backdrop-blur-xl sm:max-w-xl xl:hidden">
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-4">
               {[
                 { label: "Search", href: "#search" },
-                { label: "Split Ride", href: "#rides" },
+                { label: "Split Ride", href: "#split-ride" },
                 { label: "How it works", href: "#how-it-works" },
                 { label: "Safety", href: "#safety" },
               ].map((item) => (
@@ -380,21 +378,39 @@ export default function App() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between py-2.5 text-[13px] font-normal tracking-[0.04em] text-white/90 transition-colors hover:text-[#D8FF2A]"
+                  className="text-[15px] font-normal tracking-[0.02em] text-white/85 transition-colors hover:text-[#D8FF2A]"
                 >
-                  <span>{item.label}</span>
-                  <span className="text-white/35">→</span>
+                  {item.label}
                 </a>
               ))}
             </nav>
-
-            <a
-              href="#android-apk"
-              onClick={() => setMobileMenuOpen(false)}
-              className="mt-3 flex w-full items-center justify-center rounded-full border border-[#D8FF2A]/45 bg-[#D8FF2A]/10 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#D8FF2A] transition-colors hover:bg-[#D8FF2A]/20"
-            >
-              Android APK
-            </a>
+            <div className="mt-6 flex items-center gap-6">
+              <a
+                href="https://weygo-pu.netlify.app/login"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-[13px] font-medium text-white/80 transition-colors hover:text-[#D8FF2A]"
+              >
+                Log in
+              </a>
+              <a
+                href="https://weygo-pu.netlify.app/signup"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-full bg-[#D8FF2A] px-4 py-1.5 text-[13px] font-bold text-black transition-colors hover:bg-[#e5ff66]"
+              >
+                Sign up
+              </a>
+              <a
+                href="#android-apk"
+                onClick={() => setMobileMenuOpen(false)}
+                className="ml-auto text-[12px] font-medium uppercase tracking-[0.14em] text-[#D8FF2A] transition-opacity hover:opacity-80"
+              >
+                Android APK
+              </a>
+            </div>
           </div>
         )}
           </div>
