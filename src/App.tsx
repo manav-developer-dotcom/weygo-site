@@ -281,7 +281,7 @@ export default function App() {
               <a href="/faq" onClick={() => setMobileNavOpen(false)} className="rounded-2xl px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white">FAQ</a>
             </div>
             <div className="mt-3 flex flex-wrap gap-2 border-t border-white/10 pt-3">
-              <a href="#android-apk" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-white">Android APK</a>
+              <a href="#android-apk" className="rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-white">Android APK</a>
               <a href="https://weygo-pu.netlify.app/login" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-3.5 py-2 text-xs font-semibold text-white">Log in</a>
               <a href="https://weygo-pu.netlify.app/signup" target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#D8FF2A] px-4 py-2 text-xs font-bold text-black">Sign up</a>
             </div>
