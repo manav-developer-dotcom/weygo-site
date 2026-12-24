@@ -380,49 +380,46 @@ export default function App() {
 
         {/* Mobile Glassy Dropdown Menu */}
         {mobileMenuOpen && (
-          <div
-            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#050505]/75 px-7 pb-10 pt-24 backdrop-blur-2xl xl:hidden"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Navigation menu"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            <nav
-              aria-label="Mobile navigation"
-              className="flex flex-col gap-5"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {[
-                { label: "Search", href: "#search" },
-                { label: "Split Ride", href: "#split-ride" },
-                { label: "How it works", href: "#how-it-works" },
-                { label: "Safety", href: "#safety" },
-              ].map((item, idx) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="group flex items-baseline justify-between font-brand text-[32px] font-bold leading-[1.12] tracking-[-0.03em] text-white/90 transition-colors hover:text-[#D8FF2A] sm:text-[38px]"
-                >
-                  <span>{item.label}</span>
-                  <span className="font-sans text-[12px] font-normal tracking-[0.18em] text-white/35 transition-colors group-hover:text-[#D8FF2A]">
-                    0{idx + 1}
-                  </span>
-                </a>
-              ))}
-            </nav>
-
+          <>
             <div
-              className="flex flex-col gap-6"
-              onClick={(e) => e.stopPropagation()}
+              className="fixed inset-0 z-50 bg-[#050505]/45 backdrop-blur-md xl:hidden"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+            />
+            <div
+              className="fixed inset-x-0 top-[76px] z-[60] mx-auto w-full max-w-md bg-[#050505]/92 px-6 py-5 shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-2xl sm:max-w-xl xl:hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Navigation menu"
             >
-              <div className="flex flex-wrap items-center gap-6">
+              <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
+                {[
+                  { label: "Search", href: "#search" },
+                  { label: "Split Ride", href: "#split-ride" },
+                  { label: "How it works", href: "#how-it-works" },
+                  { label: "Safety", href: "#safety" },
+                ].map((item, idx) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="group flex items-baseline justify-between font-brand text-[22px] font-bold leading-tight tracking-[-0.02em] text-white/90 transition-colors hover:text-[#D8FF2A]"
+                  >
+                    <span>{item.label}</span>
+                    <span className="font-sans text-[11px] font-normal tracking-[0.16em] text-white/35 transition-colors group-hover:text-[#D8FF2A]">
+                      0{idx + 1}
+                    </span>
+                  </a>
+                ))}
+              </nav>
+
+              <div className="mt-5 flex flex-wrap items-center gap-5">
                 <a
                   href="https://weygo-pu.netlify.app/login"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-[14px] font-medium text-white/80 transition-colors hover:text-[#D8FF2A]"
+                  className="text-[13px] font-medium text-white/80 transition-colors hover:text-[#D8FF2A]"
                 >
                   Log in
                 </a>
@@ -431,28 +428,27 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-full bg-[#D8FF2A] px-5 py-2 text-[14px] font-bold text-black transition-colors hover:bg-[#e5ff66]"
+                  className="rounded-full bg-[#D8FF2A] px-4 py-1.5 text-[13px] font-bold text-black transition-colors hover:bg-[#e5ff66]"
                 >
                   Sign up
                 </a>
                 <a
                   href="#android-apk"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="ml-auto text-[12px] font-medium uppercase tracking-[0.16em] text-[#D8FF2A] transition-opacity hover:opacity-80"
+                  className="text-[11px] font-medium uppercase tracking-[0.15em] text-[#D8FF2A] transition-opacity hover:opacity-80"
                 >
                   Android APK
                 </a>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="ml-auto text-[11px] uppercase tracking-[0.18em] text-white/55 transition-colors hover:text-white"
+                >
+                  Close
+                </button>
               </div>
-
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="self-start text-[12px] uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white"
-              >
-                Close menu
-              </button>
             </div>
-          </div>
+          </>
         )}
       </header>
 
