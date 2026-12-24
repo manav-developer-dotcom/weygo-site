@@ -410,14 +410,23 @@ export default function App() {
       >
         {/* Scoped hero-only background video (all viewports: mobile, tablet, desktop, TV) */}
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <div className="pointer-events-none absolute inset-0 block bg-[#050505] lg:hidden" aria-hidden="true">
+            <img
+              src="/hero-highway.jpg"
+              alt=""
+              className="h-full w-full object-cover opacity-45 scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/75 via-[#050505]/45 to-[#050505]" />
+          </div>
           <video
+            className="pointer-events-none hidden h-full w-full object-cover opacity-55 lg:block"
             autoPlay
-            loop
             muted
+            loop
             playsInline
-            preload="auto"
-            className="h-full w-full object-cover object-center opacity-45 motion-reduce:hidden pointer-events-none"
-           disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback">
+            disablePictureInPicture
+            disableRemotePlayback
+          >
             <source src="/hero-bg.mp4" type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/45 via-[#050505]/25 to-[#050505]" />
