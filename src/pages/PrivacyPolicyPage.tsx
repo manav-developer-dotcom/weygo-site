@@ -43,7 +43,7 @@ export default function PrivacyPolicyPage() {
             requests:
           </p>
           <ul className="mt-2 space-y-1 text-zinc-300">
-            <li><strong className="text-white">Name:</strong> Manav B Dutta (Founder &amp; Grievance Officer)</li>
+            <li><strong className="text-white">Name:</strong> Manav Dutta (Founder &amp; Grievance Officer)</li>
             <li><strong className="text-white">Entity:</strong> weygo · Operated by Humansense, India</li>
             <li><strong className="text-white">Email:</strong> support@goweygo.com</li>
           </ul>
